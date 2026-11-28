@@ -1,0 +1,43 @@
+\section{DDA Slope Cases, General Form ও Pros/Cons}
+
+\subsection{Slide অনুযায়ী ৪টি Slope Case ও Universal General Form (Slides 16--19)}
+স্লাইড ১৭--১৯ অনুসারে \textit{sampling axis} এবং \textit{step direction} ঢাল $m$-এর মানের ওপর নির্ভর করে:
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Case} & \textbf{Slope ($m$)} & \textbf{Slide Rule (Step Direction)} & \textbf{Left-to-Right ($x_0 < x_1$)} \\
+\midrule
+\textbf{Case 1} & $0 \le m \le 1$ & $\Delta x = 1$: \; $x_{k+1} = x_k + 1$, \; $y_{k+1} = y_k + m$ & $x_{k+1} = x_k + 1$, \; $y_{k+1} = y_k + m$ \\
+\textbf{Case 2} & $m > 1$ & $\Delta y = 1$: \; $x_{k+1} = x_k + \frac{1}{m}$, \; $y_{k+1} = y_k + 1$ & $x_{k+1} = x_k + \frac{1}{m}$, \; $y_{k+1} = y_k + 1$ \\
+\textbf{Case 3} & $-1 \le m < 0$ & $\Delta x = -1$: \; $x_{k+1} = x_k - 1$, \; $y_{k+1} = y_k - m$ & $x_{k+1} = x_k + 1$, \; $y_{k+1} = y_k + m$ \\
+\textbf{Case 4} & $m < -1$ & $\Delta y = -1$: \; $x_{k+1} = x_k - \frac{1}{m}$, \; $y_{k+1} = y_k - 1$ & $x_{k+1} = x_k - \frac{1}{m}$, \; $y_{k+1} = y_k - 1$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Typo Note (Slide 18):} Slide 18-এর দ্বিতীয় বুলেটে ``\textit{Slope >= -1}'' লেখা আছে --- এটি ছাপার ভুল; সঠিক শর্ত হবে \textbf{Slope $>$ 1} (পাশের খাড়া গ্রাফ ও Slide 16--17 অনুযায়ী)।
+
+\textbf{Exam Note (দিক নির্ণয়ের সহজ উপায়):} Slides 16, 17 ও 19-এ $m < 0$ হলে \textit{right-to-left} ($\Delta x = -1$) ধরে সূত্র লেখা হয়েছে (যেখানে $m$ ঋণাত্মক হওয়ায় $-m$ ধনাত্মক হয়ে $y$ বাড়ে)। কিন্তু পরীক্ষায় যদি $x_0 < x_1$ এবং $y_0 > y_1$ দেওয়া থাকে (যেমন Tutorial 4-এর ৩ নম্বর অঙ্ক $(5,10) \rightarrow (15,5)$), তাহলে নিচের \textbf{Universal DDA Formula} \textit{(Additional)} ব্যবহার করলে কখনোই চিহ্ন (\textit{sign}) ভুল হবে না:
+\[
+    \Delta x = x_1 - x_0, \quad \Delta y = y_1 - y_0, \quad \text{steps} = \max(|\Delta x|, |\Delta y|), \quad
+    x_{\text{inc}} = \frac{\Delta x}{\text{steps}}, \quad y_{\text{inc}} = \frac{\Delta y}{\text{steps}}
+\]
+প্রতি ধাপে $x_{k+1} = x_k + x_{\text{inc}}$, \; $y_{k+1} = y_k + y_{\text{inc}}$ করে \texttt{round(x), round(y)} প্লট করুন।
+
+\subsection{DDA-এর সুবিধা ও অসুবিধা (Slides 21--23)}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Advantages (সুবিধা)} & \textbf{Disadvantages (অসুবিধা)} \\
+\midrule
+\textbf{Simple \& Easy:} বোঝা, কোড করা এবং পরীক্ষায় ব্যাখ্যা করা খুবই সহজ। & \textbf{Floating-Point Arithmetic:} প্রতি ধাপে ভগ্নাংশ (\textit{real/float}) যোগ করতে হয়। \\
+\textbf{Faster Than Naive:} \textit{Line equation}-এর বারবার গুণন অপারেশন লাগে না। & \textbf{Round-off Error Drift:} বারবার \textit{rounding} করায় লম্বা লাইনে মূল রেখা থেকে বিচ্যুতি জমে। \\
+\textbf{Works for All Slopes:} অনুভূমিক, উল্লম্ব ও তির্যক সব রেখা আঁকতে পারে। & \textbf{Lower Efficiency:} \textit{Rounding} ও \textit{float} হিসাব সময়সাপেক্ষ। \\
+\textbf{Uniform Pixel Generation:} সমান ব্যবধানে তুলনামূলক মসৃণ পিক্সেল তৈরি করে। & \textbf{Not Hardware Friendly:} হার্ডওয়্যারে \textit{float} সার্কিট ব্যয়বহুল; \textit{Bresenham}-এর চেয়ে কম নিখুঁত। \\
+\bottomrule
+\end{tabularx}
+\end{center}
+

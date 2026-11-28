@@ -1,0 +1,20 @@
+\section{Raster (Bitmap) Graphics ও DPI / Resolution}
+
+\subsection{Raster Graphics-এর গঠন (Slides 7--11, 15)}
+\textbf{Raster} (বা \textbf{Bitmap}) ছবি ছোট ছোট বর্গাকার বিন্দু দিয়ে তৈরি, যাদের \textbf{pixel} বলে। প্রতিটি পিক্সেলের একটি নির্দিষ্ট রঙের মান (\textit{color value}) থাকে এবং অনেকগুলো পিক্সেল একটি গ্রিডে সাজিয়ে সম্পূর্ণ ছবি ("Maps of Dots") গঠিত হয়।
+\begin{itemize}
+    \item \textbf{Line Generation:} \textit{Raster} গ্রিডে একটি সরলরেখা আঁকতে হলে রেখার ওপর পড়া পিক্সেলগুলোতে মান \texttt{1} (বা নির্দিষ্ট রঙ) বসিয়ে দেওয়া হয়।
+    \item \textbf{Editing Tools:} প্রতিটি পিক্সেলের রঙ পরিবর্তন বা মুছে ফেলে সম্পাদনা করা যায় (\textit{Adobe Photoshop, PaintShop, PhotoPaint})।
+    \item \textbf{Web \& Photo Formats:} ওয়েবে সবচেয়ে জনপ্রিয় ৩টি ফরম্যাট --- \textbf{PNG, JPEG, GIF} (এবং BMP, TIF, PSD) সবই \textit{raster} ফরম্যাট। বাস্তব ছবি বা ফটোগ্রাফের মতো বহু রঙের সূক্ষ্ম পরিবর্তন (\textit{color gradations}) দেখাতে \textit{raster} সেরা।
+\end{itemize}
+
+\subsection{Resolution-Dependence, Scaling সমস্যা ও DPI (Slides 13, 16--19)}
+\begin{itemize}
+    \item \textbf{Resolution-Dependent:} একটি \textit{raster} ছবিতে পিক্সেলের সংখ্যা নির্দিষ্ট থাকে (যেমন $160\times 120$, $640\times 480$, $800\times 600$, $1280\times 720$, $1920\times 1080$)। তাই একে নির্দিষ্ট সীমার চেয়ে বেশি বড় (\textit{scale up / zoom in}) করলে কম্পিউটারকে অনুপস্থিত তথ্য বানিয়ে নিতে হয়; ফলে কিনারায় খাঁজকাটা ভাব (\textbf{jagged edges / aliasing error / quantization error}) দেখা যায় অথবা ছবি ঝাপসা (\textit{blurry}) হয়ে যায়।
+    \item \textbf{DPI / PPI নিয়ম (Slide 19):}
+    \begin{itemize}
+        \item \textbf{Monitors (Web):} সাধারণত \textbf{72 dpi}।
+        \item \textbf{Printers (High-quality print):} \textbf{300 dpi} বা \textbf{600 dpi}।
+        \item \textbf{Exam Note:} ইন্টারনেট থেকে ডাউনলোড করা 72 dpi-এর ছোট ছবি প্রিন্ট করতে চাইলে পিক্সেল কম থাকায় প্রিন্ট খারাপ হবে; তাই প্রিন্টের জন্য বড় রেজ্যুলুশনের ছবি নিতে হয়।
+    \end{itemize}
+\end{itemize}

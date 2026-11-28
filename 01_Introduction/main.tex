@@ -1,0 +1,82 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.05cm, top=2.1cm, bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\babelprovide[import, onchar=ids fonts]{bengali}
+\babelcharproperty{"0964}{locale}{bengali}
+\babelcharproperty{"0965}{locale}{bengali}
+
+\babelfont{rm}[Renderer=HarfBuzz]{Latin Modern Roman}
+\babelfont[bengali]{rm}[Renderer=HarfBuzz, Script=Bengali]{Noto Serif Bengali}
+\babelfont{sf}[Renderer=HarfBuzz]{Latin Modern Sans}
+\babelfont[bengali]{sf}[Renderer=HarfBuzz, Script=Bengali]{Noto Sans Bengali}
+\babelfont{tt}[Renderer=HarfBuzz]{Latin Modern Mono}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, tabularx, array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{hyperref}
+
+\definecolor{LinkBlue}{HTML}{1D4ED8}
+\definecolor{SubtleGray}{HTML}{4B5563}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=LinkBlue,
+    urlcolor=LinkBlue,
+    pdftitle={Introduction to Computer Graphics and Pipeline - MidTerm Revision Notes},
+    pdfauthor={Shahriar Alom Masud}
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.45em}
+
+\linespread{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\extrarowheight}{2.5pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.35em, topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=0.3em, topsep=0.3em}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Introduction to Computer Graphics \& Pipeline}\\[0.35em]
+    {\small\color{SubtleGray} Lecture 01 (\texttt{Graphics\_01\_introduction\_mri.pdf}) --- MidTerm Revision \& Exam Notes}
+\end{center}
+\vspace{0.3em}
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{0.5em}
+
+\section{Topics Covered \& Overview}
+
+\textbf{Computer Graphics:} কম্পিউটারের সাহায্যে বিভিন্ন \textit{geometric models} ও \textit{images} তৈরি (\textit{creation}), পরিবর্তন (\textit{manipulation}), সংরক্ষণ (\textit{storage}) এবং স্ক্রিন বা প্রিন্টারে প্রদর্শন (\textit{display}) করার প্রক্রিয়া। এই নোটে পুরো Lecture 01-কে পরীক্ষামুখী ক্রমে (\textit{Basic $\rightarrow$ System/Pipeline $\rightarrow$ Applications}) সাজানো হয়েছে:
+
+\begin{enumerate}
+    \item \textbf{Computer Graphics পরিচিতি ও Major Areas} --- \textit{Modeling, Rendering, Animation} ও \textit{Core Operations}
+    \item \textbf{Image Processing vs Computer Graphics ও Computer Animation} --- মূল পার্থক্য ও কাজ
+    \item \textbf{Key Graphics Concepts} --- \textit{Pixel, Rasterization, Vertex, Transformation, Projection, Frame, FPS}
+    \item \textbf{Interactive Computer Graphics ও Enabling Hardware} --- \textit{Input--Process--Display} লুপ ও আধুনিক ডিভাইস
+    \item \textbf{The Graphics Pipeline} --- \textit{Triangles}, $3\text{D} \rightarrow 2\text{D}$, \textit{z-buffer}, $4\times 4$ \textit{matrices}, ও \textit{Level of Detail (LOD)}
+    \item \textbf{Driving Forces ও Real-World Applications} --- \textit{Movie, Game, Medical, CAD} ও ব্যবহারের ক্ষেত্রসমূহ
+    \item \textbf{Quick Revision:} সব মূল ধারণা, নিয়ম ও পরীক্ষার শর্তাবলি (শেষ পাতায়)
+\end{enumerate}
+
+\input{topics/topic_01}
+\input{topics/topic_02}
+\input{topics/topic_03}
+\input{topics/topic_04}
+\input{topics/topic_05}
+\input{topics/topic_06}
+\input{topics/final_revision}
+
+\end{document}

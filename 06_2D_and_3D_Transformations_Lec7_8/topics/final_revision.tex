@@ -1,0 +1,64 @@
+\section{Quick Revision: All Formulas \& Conditions}
+
+\subsection{Master Formula \& Matrix Cheat Sheet (2D \& 3D)}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.42}
+\setlength{\arraycolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} l >{\hsize=0.9\hsize}X >{\hsize=1.1\hsize}X @{}}
+\toprule
+\textbf{Transformation} & \textbf{2D Formula \& Matrix ($3\times 3$)} & \textbf{3D Formula \& Matrix ($4\times 4$ \textit{Add.})} \\
+\midrule
+\textbf{Translation} &
+$X'=X+T_x, \quad Y'=Y+T_y$ \newline\vspace{0.2em}
+$\begin{bmatrix} 1 & 0 & T_x \\ 0 & 1 & T_y \\ 0 & 0 & 1 \end{bmatrix}$ &
+$X'=X+T_x, \quad Y'=Y+T_y, \quad Z'=Z+T_z$ \newline\vspace{0.2em}
+$\begin{bmatrix} 1 & 0 & 0 & T_x \\ 0 & 1 & 0 & T_y \\ 0 & 0 & 1 & T_z \\ 0 & 0 & 0 & 1 \end{bmatrix}$ \\
+\midrule
+\textbf{Scaling} &
+$X'=X\cdot S_x, \quad Y'=Y\cdot S_y$ \newline\vspace{0.2em}
+$\begin{bmatrix} S_x & 0 & 0 \\ 0 & S_y & 0 \\ 0 & 0 & 1 \end{bmatrix}$ &
+$X'=X\cdot S_x, \quad Y'=Y\cdot S_y, \quad Z'=Z\cdot S_z$ \newline\vspace{0.2em}
+$\begin{bmatrix} S_x & 0 & 0 & 0 \\ 0 & S_y & 0 & 0 \\ 0 & 0 & S_z & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$ \\
+\midrule
+\textbf{Rotation} \newline ($c=\cos\theta, s=\sin\theta$) &
+$X'=X\cos\theta - Y\sin\theta$ \newline $Y'=X\sin\theta + Y\cos\theta$ \newline\vspace{0.2em}
+$\begin{bmatrix} c & -s & 0 \\ s & c & 0 \\ 0 & 0 & 1 \end{bmatrix}$ &
+$R_x$: $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & c & -s & 0 \\ 0 & s & c & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$, \quad
+$R_y$: $\begin{bmatrix} c & 0 & s & 0 \\ 0 & 1 & 0 & 0 \\ -s & 0 & c & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$ \newline\vspace{0.25em}
+$R_z$: $\begin{bmatrix} c & -s & 0 & 0 \\ s & c & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$ \\
+\midrule
+\textbf{Reflection} &
+X-axis: $\text{diag}(1,-1,1)$ \quad ($Y'=-Y$) \newline
+Y-axis: $\text{diag}(-1,1,1)$ \quad ($X'=-X$) \newline
+Origin: $\text{diag}(-1,-1,1)$ \quad ($-X,-Y$) \newline
+$y=x$: $X'=Y, \; Y'=X$ &
+XY plane: $\text{diag}(1,1,-1,1)$ \quad ($Z'=-Z$) \newline
+YZ plane: $\text{diag}(-1,1,1,1)$ \quad ($X'=-X$) \newline
+XZ plane: $\text{diag}(1,-1,1,1)$ \quad ($Y'=-Y$) \\
+\midrule
+\textbf{Shearing} &
+X-shear: $X'=X+Sh_x Y, \; Y'=Y$ \newline
+Y-shear: $X'=X, \; Y'=Y+Sh_y X$ \newline\vspace{0.2em}
+$\begin{bmatrix} 1 & Sh_x & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}, \quad \begin{bmatrix} 1 & 0 & 0 \\ Sh_y & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ &
+X-fixed: $Y'=Y+Sh_y X, \quad Z'=Z+Sh_z X$ \newline
+Y-fixed: $X'=X+Sh_x Y, \quad Z'=Z+Sh_z Y$ \newline
+Z-fixed: $X'=X+Sh_x Z, \quad Y'=Y+Sh_y Z$ \\
+\midrule
+\textbf{Pivot / Composite} &
+$P' = M_2 M_1 P$ \newline $M_{\text{pivot}} = T(x_p,y_p) R(\theta) T(-x_p,-y_p)$ &
+$P' = M_2 M_1 P$ \newline $M_{\text{pivot}} = T(x_p,y_p,z_p) R(\theta) T(-x_p,-y_p,-z_p)$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Important Conditions \& Rules (Quick Revision Checklist)}
+\begin{enumerate}
+    \item \textbf{Scaling Factor Condition:} $S > 1 \Rightarrow$ আকার বড় হয়; \; $0 < S < 1 \Rightarrow$ আকার ছোট হয়; \; $S = 1 \Rightarrow$ অপরিবর্তিত; \; $S_x = S_y = S_z \Rightarrow$ Uniform scaling (shape ঠিক থাকে), ভিন্ন হলে Non-uniform scaling।
+    \item \textbf{Rigid vs Non-Rigid Condition:} Translation, Rotation ও Reflection বস্তুর আকার বদলায় না (\textit{rigid}); কেবল Scaling ও Shearing size বা shape বদলায় (\textit{non-rigid})।
+    \item \textbf{Circle Translation Condition:} Circle translate করলে কেবল center $(h,k)$ সরে, radius $r$ কখনো বদলায় না।
+    \item \textbf{Rotation Angle Condition:} Positive $\theta \Rightarrow$ Anticlockwise (CCW); Negative $\theta \Rightarrow$ Clockwise (CW)। 3D-তে ঘূর্ণনের অক্ষটি স্থির থাকে; Y-axis rotation-এ সঠিক সূত্র $Z' = Z\cos\theta - X\sin\theta$ (\texttt{Lec 8} p.\ 12-এ ছাপার ভুল $Y\cos\theta$ এড়িয়ে চলুন)।
+    \item \textbf{Reflection Sign-Flip Condition:} যে অক্ষ বা plane-এর কথা বলা থাকবে, তার বাইরে থাকা (অনুপস্থিত) coordinate-টির চিহ্ন ($+ \leftrightarrow -$) উল্টাবে; এটি $180^\circ$ rotation-এর সমতুল্য।
+    \item \textbf{Shearing Convention Condition:} 2D X-shear-এ $X$ বদলায় ($Y$ স্থির), কিন্তু \texttt{Lec 8} 3D X-axis shear-এ $X$ স্থির থাকে এবং $Y, Z$ বদলায়।
+    \item \textbf{Matrix Order \& Calculator:} Composite transformation-এ আগের কাজ ডানে লিখুন ($P' = M_2 M_1 P$), কারণ $T\cdot R \neq R\cdot T$। ক্যালকুলেটর অবশ্যই \textbf{DEG} মোডে রাখবেন।
+\end{enumerate}

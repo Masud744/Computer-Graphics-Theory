@@ -1,0 +1,97 @@
+\section{Solved Numericals (Slide 20 \& Tutorial 4)}
+
+\subsection{Ex 1: Slide 20 Practice Example --- (10, 20) থেকে (20, 25)}
+এখানে $\Delta x = 20 - 10 = 10$, \; $\Delta y = 25 - 20 = 5 \implies m = \dfrac{5}{10} = 0.5$। যেহেতু $|m| \le 1$, তাই $X$-অক্ষ ধরে $x_{\text{inc}} = 1$, $y_{\text{inc}} = 0.5$।
+\textbf{Typo Note:} Slide 20-এ $m$-এর হরে ভুলবশত $(20-20)$ ছাপা আছে, সঠিক হবে $(20-10)=10$।
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{} c c c c c @{\hspace{1.6em}} c c c c c @{}}
+\toprule
+$k$ & $x_k$ & $y_k$ & \texttt{round}$(y_k)$ & Plotted Pixel & $k$ & $x_k$ & $y_k$ & \texttt{round}$(y_k)$ & Plotted Pixel \\
+\midrule
+0 & 10 & 20.0 & 20 & $(10, 20)$ & 6 & 16 & 23.0 & 23 & $(16, 23)$ \\
+1 & 11 & 20.5 & 21 & $(11, 21)$ & 7 & 17 & 23.5 & 24 & $(17, 24)$ \\
+2 & 12 & 21.0 & 21 & $(12, 21)$ & 8 & 18 & 24.0 & 24 & $(18, 24)$ \\
+3 & 13 & 21.5 & 22 & $(13, 22)$ & 9 & 19 & 24.5 & 25 & $(19, 25)$ \\
+4 & 14 & 22.0 & 22 & $(14, 22)$ & 10 & 20 & 25.0 & 25 & $(20, 25)$ \\
+5 & 15 & 22.5 & 23 & $(15, 23)$ & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Ex 2: Tutorial 4 Prob 1 --- (6, 12) থেকে (11, 16)}
+$\Delta x = 11 - 6 = 5$, \; $\Delta y = 16 - 12 = 4 \implies m = \dfrac{4}{5} = 0.8$ ($0 < m \le 1$)। তাই $\text{steps} = 5$, $x_{\text{inc}} = 1$, $y_{\text{inc}} = 0.8$।
+
+\begin{center}
+\begin{minipage}[c]{0.52\textwidth}
+\centering
+\small
+\begin{tabular}{@{} c c c c c @{}}
+\toprule
+$k$ & $x_k$ & $y_k$ & \texttt{round}$(y_k)$ & Pixel $(x, y)$ \\
+\midrule
+0 & 6 & 12.0 & 12 & $(6, 12)$ \\
+1 & 7 & 12.8 & 13 & $(7, 13)$ \\
+2 & 8 & 13.6 & 14 & $(8, 14)$ \\
+3 & 9 & 14.4 & 14 & $(9, 14)$ \\
+4 & 10 & 15.2 & 15 & $(10, 15)$ \\
+5 & 11 & 16.0 & 16 & $(11, 16)$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+    \draw[step=1, gray!40, thin] (5.5,11.5) grid (11.5,16.5);
+    \foreach \px/\py in {6/12, 7/13, 8/14, 9/14, 10/15, 11/16} {
+        \fill[LinkBlue!25] (\px-0.45,\py-0.45) rectangle (\px+0.45,\py+0.45);
+        \draw[LinkBlue, thick] (\px-0.45,\py-0.45) rectangle (\px+0.45,\py+0.45);
+    }
+    \draw[thick, black] (6,12) -- (11,16);
+    \foreach \x in {6,...,11} { \node[below, font=\scriptsize] at (\x, 11.45) {\x}; }
+    \foreach \y in {12,...,16} { \node[left, font=\scriptsize] at (5.45, \y) {\y}; }
+    \node[below, font=\scriptsize] at (8.5, 10.8) {Raster Grid: $(6,12)\to(11,16)$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\subsection{Ex 3: Tutorial 4 Prob 2 --- (2, 3) থেকে (7, 5)}
+$\Delta x = 7 - 2 = 5$, \; $\Delta y = 5 - 3 = 2 \implies m = \dfrac{2}{5} = 0.4$ ($0 < m \le 1$)। তাই $\text{steps} = 5$, $x_{\text{inc}} = 1$, $y_{\text{inc}} = 0.4$।
+
+\begin{center}
+\small
+\begin{tabular}{@{} c c c c @{}}
+\toprule
+$k$ & Intermediate Point $(x_k, y_k)$ (Before Rounding) & Rounded Pixel & Note \\
+\midrule
+0 & $(2, \; 3.0)$ & $(2, 3)$ & Start point \\
+1 & $(3, \; 3.4)$ & $(3, 3)$ & $3.4 \to 3$ \\
+2 & $(4, \; 3.8)$ & $(4, 4)$ & $3.8 \to 4$ \\
+3 & $(5, \; 4.2)$ & $(5, 4)$ & $4.2 \to 4$ \\
+4 & $(6, \; 4.6)$ & $(6, 5)$ & $4.6 \to 5$ \\
+5 & $(7, \; 5.0)$ & $(7, 5)$ & End point \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Ex 4: Tutorial 4 Prob 3 --- (5, 10) থেকে (15, 5) (Negative Slope)}
+এখানে $\Delta x = 15 - 5 = 10$, \; $\Delta y = 5 - 10 = -5 \implies m = \dfrac{-5}{10} = -0.5$ ($-1 \le m < 0$)।\\
+$\text{steps} = \max(|10|, |-5|) = 10$, \; $x_{\text{inc}} = \dfrac{10}{10} = +1$, \; $y_{\text{inc}} = \dfrac{-5}{10} = -0.5$।
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{} c c c c c @{\hspace{1.6em}} c c c c c @{}}
+\toprule
+$k$ & $x_k$ & $y_k$ & \texttt{round}$(y_k)$ & Plotted Pixel & $k$ & $x_k$ & $y_k$ & \texttt{round}$(y_k)$ & Plotted Pixel \\
+\midrule
+0 & 5 & 10.0 & 10 & $(5, 10)$ & 6 & 11 & 7.0 & 7 & $(11, 7)$ \\
+1 & 6 & 9.5 & 10 & $(6, 10)$ & 7 & 12 & 6.5 & 7 & $(12, 7)$ \\
+2 & 7 & 9.0 & 9 & $(7, 9)$ & 8 & 13 & 6.0 & 6 & $(13, 6)$ \\
+3 & 8 & 8.5 & 9 & $(8, 9)$ & 9 & 14 & 5.5 & 6 & $(14, 6)$ \\
+4 & 9 & 8.0 & 8 & $(9, 8)$ & 10 & 15 & 5.0 & 5 & $(15, 5)$ \\
+5 & 10 & 7.5 & 8 & $(10, 8)$ & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,90 @@
+\section{Display Hardware, CRT ও Raster Scan Display}
+
+\subsection{Display Hardware-এর শ্রেণিবিভাগ (Slides 2--3)}
+কম্পিউটার থেকে তৈরি হওয়া গ্রাফিক্স দেখানোর বা প্রিন্ট করার হার্ডওয়্যার প্রধানত দুই প্রকার:
+\begin{itemize}
+    \item \textbf{Video Display Devices:} \textit{Cathode Ray Tube (CRT)}, \textit{Liquid Crystal Display (LCD)}, এবং \textit{Light-Emitting Diodes (LED)}।
+    \item \textbf{Hard-Copy Devices:} \textit{Ink-jet printer, Laser printer, Film recorder, Electrostatic printer}, এবং \textit{Pen plotter}।
+\end{itemize}
+
+\subsection{Cathode-Ray Tube (CRT) কীভাবে কাজ করে? (Slide 4)}
+\textbf{Electron gun} থেকে নির্গত ইলেকট্রনের রশ্মি (\textit{cathode rays}) \textit{control grid} হয়ে \textbf{focusing system} এবং \textbf{X ও Y deflection system}-এর মধ্য দিয়ে গিয়ে \textit{phosphor-coated screen}-এর নির্দিষ্ট বিন্দুতে আঘাত করে। আঘাতের ফলে ওই বিন্দুতে থাকা \textit{phosphor} ক্ষুদ্র আলোর বিন্দু (\textit{spot of light}) বিকিরণ করে।
+
+\textbf{Exam Note:} \textit{Phosphor} থেকে বের হওয়া আলো খুব দ্রুত ম্লান (\textit{fade}) হয়ে যায়; তাই ছবিটিকে স্ক্রিনে স্থির দেখাতে হলে ইলেকট্রন রশ্মি দিয়ে বারবার দ্রুত ছবিটি \textit{redraw (refresh)} করতে হয়।
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.88]
+    % Base and connector pins
+    \draw[thick] (0,0.4) -- (0.6,0.4) -- (0.6,1.6) -- (0,1.6) -- cycle;
+    \foreach \y in {0.55, 0.85, 1.15, 1.45} {
+        \draw[thick] (-0.45,\y) -- (0,\y);
+    }
+    \node[left, font=\scriptsize, align=right] at (-0.5,1.0) {Connector\\Pins};
+    \node[above, font=\scriptsize] at (0.3,1.65) {Base};
+
+    % Electron Gun + Control Grid
+    \draw[thick] (0.6,0.8) rectangle (1.45,1.2);
+    \node[below, font=\scriptsize, align=center] at (0.95,0.22) {Electron\\Gun};
+    \draw[thin] (1.02,0.8) -- (0.95,0.26);
+
+    \draw[very thick, LinkBlue] (1.8,0.65) -- (1.8,1.35);
+    \node[below, font=\scriptsize, align=center] at (2.45,0.18) {Control grid\\voltage};
+    \draw[thin] (1.8,0.65) -- (2.25,0.22);
+
+    % Focusing System
+    \draw[thick] (2.3,0.65) rectangle (3.4,1.35);
+    \node[above, font=\scriptsize, align=center] at (2.85,1.68) {Focusing\\System};
+    \draw[thin] (2.85,1.35) -- (2.85,1.66);
+
+    % Deflection Plates (Y and X)
+    \draw[thick] (3.95,1.25) rectangle (5.05,1.45);
+    \draw[thick] (3.95,0.55) rectangle (5.05,0.75);
+    \node[above, font=\scriptsize] at (4.5,1.65) {Y deflect};
+    \draw[thin] (4.5,1.45) -- (4.5,1.64);
+    \node[below, font=\scriptsize] at (4.5,0.3) {x deflect};
+    \draw[thin] (4.5,0.55) -- (4.5,0.34);
+
+    % Funnel & Phosphor Screen
+    \draw[thick] (0.6,1.6) -- (5.15,1.6) -- (8.8,2.5);
+    \draw[thick] (0.6,0.4) -- (5.15,0.4) -- (8.8,-0.5);
+    \draw[thick, fill=black!5] (8.8,1.0) ellipse (0.5cm and 1.5cm);
+    \node[right, font=\scriptsize, align=left] at (9.4,1.0) {Phosphor\\Screen};
+
+    % Electron beam
+    \draw[->, very thick, LinkBlue] (1.45,1.0) -- (4.75,1.0) -- (8.7,1.65);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Raster Scan Displays (Slide 5)}
+\textbf{Raster-scan} সিস্টেমে ইলেকট্রন রশ্মি স্ক্রিনের ওপর থেকে নিচে এক সারি (\textit{row}) করে বাম থেকে ডানে সুইপ (\textit{sweep}) করে। প্রতিটি সারিতে যাওয়ার সময় ছবির তথ্যানুযায়ী রশ্মির তীব্রতা (\textit{beam intensity}) চালু বা বন্ধ করে আলোকিত বিন্দুর প্যাটার্ন তৈরি করা হয়।
+
+\begin{itemize}
+    \item \textbf{Refresh Buffer / Frame Buffer:} ছবির সংজ্ঞা (\textit{picture definition}) যে মেমোরিতে জমা থাকে, যেখান থেকে বারবার স্ক্রিনে ছবি \textit{redraw} করা হয়।
+    \item \textbf{Pixel / Pel:} স্ক্রিনের প্রতিটি বিন্দুকে \textit{pixel} বা \textit{pel (picture element)} বলে।
+    \item \textbf{Refresh Rate:} \textit{Raster-scan} ডিসপ্লে সাধারণত প্রতি সেকেন্ডে \textbf{60 to 80 frames} হারে \textit{refresh} হয়; এর একক হলো \textbf{Hertz (Hz)}।
+    \item \textbf{Horizontal vs Vertical Retrace:} এক সারির ডান প্রান্তে শেষ করে পরের সারির বাম প্রান্তে ফিরে যাওয়াকে \textit{Horizontal retrace} বলে, আর সবার নিচের সারি শেষ করে আবার একদম ওপরের বাম কোণায় ফিরে যাওয়াকে \textit{Vertical retrace} বলে (উভয় ক্ষেত্রেই beam বন্ধ থাকে)।
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.85]
+    \draw[thick, rounded corners=8pt] (0,0) rectangle (4.6,3.2);
+    \draw[thick] (1.8,0) -- (1.4,-0.5) -- (3.2,-0.5) -- (2.8,0);
+
+    \foreach \y in {2.7, 2.2, 1.7, 1.2, 0.7} {
+        \draw[->, thick] (0.55,\y) -- (4.05,\y);
+    }
+    \foreach \y/\yn in {2.7/2.2, 2.2/1.7, 1.7/1.2, 1.2/0.7} {
+        \draw[dashed, SubtleGray] (4.05,\y) -- (0.55,\yn);
+    }
+    \draw[->, dashed, LinkBlue, thick] (4.05,0.7) -- (0.55,2.7);
+
+    \draw[->, thin] (5.2,2.85) -- (3.1,2.72);
+    \node[right, font=\scriptsize] at (5.2,2.85) {Scan line};
+
+    \draw[->, thin] (-0.5,1.5) -- (1.6,1.42);
+    \node[left, font=\scriptsize, align=right] at (-0.5,1.5) {Horizontal\\retrace};
+
+    \draw[->, thin] (5.2,1.1) -- (2.9,1.35);
+    \node[right, font=\scriptsize, align=left] at (5.2,1.1) {Vertical\\retrace};
+\end{tikzpicture}
+\end{center}

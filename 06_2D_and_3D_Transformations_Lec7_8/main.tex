@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.05cm, top=2.1cm, bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\babelprovide[import, onchar=ids fonts]{bengali}
+\babelcharproperty{"0964}{locale}{bengali}
+\babelcharproperty{"0965}{locale}{bengali}
+
+\babelfont{rm}[Renderer=HarfBuzz]{Latin Modern Roman}
+\babelfont[bengali]{rm}[Renderer=HarfBuzz, Script=Bengali]{Noto Serif Bengali}
+\babelfont{sf}[Renderer=HarfBuzz]{Latin Modern Sans}
+\babelfont[bengali]{sf}[Renderer=HarfBuzz, Script=Bengali]{Noto Sans Bengali}
+\babelfont{tt}[Renderer=HarfBuzz]{Latin Modern Mono}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, tabularx, array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{hyperref}
+
+\definecolor{LinkBlue}{HTML}{1D4ED8}
+\definecolor{SubtleGray}{HTML}{4B5563}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=LinkBlue,
+    urlcolor=LinkBlue,
+    pdftitle={2D and 3D Transformations (Lectures 7 and 8) - Revision Notes},
+    pdfauthor={Shahriar Alom Masud}
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.45em}
+
+\linespread{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\extrarowheight}{2.5pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.35em, topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=0.3em, topsep=0.3em}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries 2D and 3D Geometric Transformations}\\[0.35em]
+    {\small\color{SubtleGray} Lectures 7 \& 8 (Combined) --- MidTerm Revision \& Exam Notes}
+\end{center}
+\vspace{0.3em}
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{0.5em}
+
+\section{Topics Covered \& Overview}
+
+\textbf{Transformation:} কম্পিউটার গ্রাফিক্সে কোনো object-এর \textbf{position, size, orientation বা shape} গাণিতিক নিয়মে পরিবর্তন করা। ৫টি মূল technique: \textbf{Translation, Rotation, Scaling, Reflection, Shearing}।
+
+\textbf{এই নোটে থাকা Topics} (\texttt{Lecture 7} 2D ও \texttt{Lecture 8} 3D একসাথে):
+\begin{enumerate}
+    \item \textbf{Translation (2D \& 3D)} --- Position পরিবর্তন
+    \item \textbf{Rotation (2D \& 3D)} --- কোণ $\theta$ ঘিরে ঘূর্ণন ও 2D polar proof
+    \item \textbf{Scaling (2D \& 3D)} --- আকার বড়/ছোট করা ($S>1, S<1$)
+    \item \textbf{Reflection (2D \& 3D)} --- Axis ও Plane-এ mirror প্রতিফলন
+    \item \textbf{Shearing (2D \& 3D)} --- আকৃতি তির্যক করা
+    \item \textbf{Homogeneous \& Composite} \textit{(Additional)} --- Pivot rotation ও combined matrix
+    \item \textbf{Quick Revision:} সব Formulas ও Conditions (শেষ পাতায়)
+\end{enumerate}
+
+\input{topics/topic_01}
+\input{topics/topic_02}
+\input{topics/topic_03}
+\input{topics/topic_04}
+\input{topics/topic_05}
+\input{topics/topic_06}
+\input{topics/final_revision}
+
+\end{document}

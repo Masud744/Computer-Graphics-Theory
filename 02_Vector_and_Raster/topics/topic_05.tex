@@ -1,0 +1,38 @@
+\section{Resolution, DPI ও PPI --- Solved Numericals}
+
+\subsection{প্রয়োজনীয় Formulas (Slides 19, 30)}
+\begin{itemize}
+    \item \textbf{Pixel Dimension:} $\text{Pixels} = \text{Physical Size (inches)} \times \text{DPI}$
+    \item \textbf{Total Pixels:} $\text{Total Pixels} = \text{Width (px)} \times \text{Height (px)}$ \quad ($1\text{ Megapixel} = 10^6\text{ pixels}$)
+    \item \textbf{Effective PPI (Diagonal থেকে):} $\text{PPI} = \dfrac{\sqrt{W_{\text{px}}^2 + H_{\text{px}}^2}}{\text{Diagonal (inches)}}$
+    \item \textbf{Print DPI:} $\text{DPI} = \dfrac{\text{Image Pixels}}{\text{Print Size (inches)}}$
+\end{itemize}
+
+\subsection{Solved Exercises (Slide 30)}
+\begin{enumerate}
+    \item \textbf{Exercise I:} একটি ছবি $8\text{ inches}$ প্রশস্ত এবং $300\text{ DPI}$-তে প্রিন্ট করতে হবে। ছবিটি কত \textit{pixels} প্রশস্ত হতে হবে?
+    \[
+        \text{Width (pixels)} = 8\text{ in} \times 300\text{ DPI} = \mathbf{2400\text{ pixels wide}}
+    \]
+
+    \item \textbf{Exercise II:} একটি $5 \times 7\text{ inch}$ ফটোগ্রাফ $300\text{ DPI}$-তে প্রিন্ট করতে মোট কত \textit{pixels} লাগবে?
+    \begin{align*}
+        \text{Width} &= 5 \times 300 = 1500\text{ px}, \qquad \text{Height} = 7 \times 300 = 2100\text{ px} \\
+        \text{Total Pixels} &= 1500 \times 2100 = \mathbf{3{,}150{,}000\text{ pixels}} = \mathbf{3.15\text{ megapixels}}
+    \end{align*}
+
+    \item \textbf{Exercise III:} একটি ডিজিটাল ছবি $1920 \times 1080\text{ pixels}$। একে $15\text{-inch}$ \textit{diagonal} স্ক্রিনে ($16:9$ \textit{aspect ratio}) দেখালে \textit{effective PPI} কত হবে?
+    \begin{align*}
+        D_{\text{px}} &= \sqrt{1920^2 + 1080^2} = \sqrt{3{,}686{,}400 + 1{,}166{,}400} = \sqrt{4{,}852{,}800} \approx 2202.91\text{ px} \\
+        \text{Effective PPI} &= \frac{2202.91}{15} \approx \mathbf{146.86\text{ PPI}} \quad (\approx \mathbf{147\text{ PPI}})
+    \end{align*}
+    \textit{(Alternative check:} $w_{\text{in}} = 15 \times \frac{16}{\sqrt{16^2+9^2}} \approx 13.074\text{ in} \implies \text{PPI} = \frac{1920}{13.074} \approx 146.86\text{ PPI}$\textit{)}
+
+    \item \textbf{Exercise IV:} আপনার কাছে একটি $4\text{K}$ ছবি ($3840 \times 2160$) আছে। মান নষ্ট না করে $12 \times 8\text{ inch}$ সাইজে প্রিন্ট করলে সর্বোচ্চ কত \textit{DPI} পাওয়া যাবে ($300\text{ DPI}$ উচ্চমানের প্রিন্টের লক্ষ্য ধরলে)?
+    \begin{align*}
+        \text{DPI}_{\text{width}} &= \frac{3840}{12} = 320\text{ DPI}, \qquad
+        \text{DPI}_{\text{height}} = \frac{2160}{8} = \mathbf{270\text{ DPI}}
+    \end{align*}
+    \textbf{Exam Note:} এখানে ছবির অনুপাত ($16:9$) আর প্রিন্ট পেপারের অনুপাত ($12:8 = 3:2$) ভিন্ন। পুরো $12 \times 8\text{ inch}$ জুড়ে প্রিন্ট করতে গেলে সবচেয়ে কম মানের দিকটি ($\text{height}$) সীমাবদ্ধতা তৈরি করে, অর্থাৎ সর্বোচ্চ \textbf{270 DPI} পাওয়া যায় --- যা $300\text{ DPI}$ টার্গেটের চেয়ে সামান্য কম। আর \textit{aspect ratio} ঠিক রেখে $12\text{ in}$ প্রশস্ত প্রিন্ট করলে ($12 \times 6.75\text{ in}$) \textbf{320 DPI} পাওয়া যাবে।
+\end{enumerate}
+

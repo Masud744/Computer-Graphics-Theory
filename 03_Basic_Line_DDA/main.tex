@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.05cm, top=2.1cm, bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\babelprovide[import, onchar=ids fonts]{bengali}
+\babelcharproperty{"0964}{locale}{bengali}
+\babelcharproperty{"0965}{locale}{bengali}
+\babelcharproperty{"200C}{locale}{bengali}
+\babelcharproperty{"200D}{locale}{bengali}
+
+\babelfont{rm}[Renderer=HarfBuzz]{Latin Modern Roman}
+\babelfont[bengali]{rm}[Renderer=HarfBuzz, Script=Bengali]{Noto Serif Bengali}
+\babelfont{sf}[Renderer=HarfBuzz]{Latin Modern Sans}
+\babelfont[bengali]{sf}[Renderer=HarfBuzz, Script=Bengali]{Noto Sans Bengali}
+\babelfont{tt}[Renderer=HarfBuzz]{Latin Modern Mono}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, tabularx, array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{hyperref}
+
+\definecolor{LinkBlue}{HTML}{1D4ED8}
+\definecolor{SubtleGray}{HTML}{4B5563}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=LinkBlue,
+    urlcolor=LinkBlue,
+    pdftitle={Basic Line Drawing and DDA Algorithm - MidTerm Revision Notes},
+    pdfauthor={Shahriar Alom Masud}
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.45em}
+
+\linespread{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\extrarowheight}{2.5pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.35em, topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=0.3em, topsep=0.3em}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Basic Line Drawing \& DDA Algorithm}\\[0.35em]
+    {\small\color{SubtleGray} Lecture 03 (\texttt{Graphics\_03\_Basic\_line\_DDA\_mri.pdf}) \& Tutorial 4 --- MidTerm Revision \& Exam Notes}
+\end{center}
+\vspace{0.3em}
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{0.5em}
+
+\section{Topics Covered \& Overview}
+
+ডিজিটাল \textit{raster} পর্দায় দুটি \textit{endpoints}-এর মাঝে কীভাবে সরলরেখা আঁকা যায়, \textit{naive} পদ্ধতির সমস্যা, এবং \textbf{Digital Differential Analyzer (DDA)} অ্যালগরিদম ব্যবহার করে দ্রুত রেখা আঁকার পদ্ধতি --- এগুলোই Lecture 03 ও Tutorial 4-এর মূল বিষয়।
+
+\begin{enumerate}
+    \item \textbf{Line Equations ও Naive Line Drawing} --- $y = mx + b$ পদ্ধতি, কাজ ও কেন ধীরগতির
+    \item \textbf{DDA Algorithm ও Incremental Derivation} --- গুণন ছাড়াই পরবর্তী বিন্দু হিসাব ও \textit{slope} ধারণা
+    \item \textbf{DDA Slope Cases, General Form ও Pros/Cons} --- ৪টি কেস, \textit{Exam/Typo Notes} ও সীমাবদ্ধতা
+    \item \textbf{Solved Numericals} --- Slide 20 এবং \textit{Tutorial 4}-এর সব ৩টি অঙ্কের ধাপে ধাপে সমাধান
+    \item \textbf{Quick Revision:} সব Formulas ও Conditions (শেষ পাতায়)
+\end{enumerate}
+
+\input{topics/topic_01}
+\input{topics/topic_02}
+\input{topics/topic_03}
+\input{topics/topic_04}
+\input{topics/final_revision}
+
+\end{document}
+

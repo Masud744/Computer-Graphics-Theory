@@ -1,0 +1,63 @@
+\section{Scaling (2D \& 3D)}
+
+\subsection{Factors, Formula \& Matrix}
+প্রতিটি coordinate-কে Scaling factor $(S_x, S_y)$ বা $(S_x, S_y, S_z)$ দিয়ে গুণ করে object-এর আকার (\textbf{size}) পরিবর্তন করা হয়।
+\textbf{Conditions:} $S > 1 \Rightarrow$ বড় হয়; \; $S < 1 \Rightarrow$ ছোট হয়; \; $S = 1 \Rightarrow$ অপরিবর্তিত; \; $S_x = S_y = S_z \Rightarrow$ Uniform scaling।
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arraycolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{} l >{\hsize=0.85\hsize}X >{\hsize=1.15\hsize}X @{}}
+\toprule
+\textbf{Method} & \textbf{2D Scaling (Lec 7 p.\ 19)} & \textbf{3D Scaling (Lec 8 p.\ 16)} \\
+\midrule
+\textbf{Formula} &
+$X_{\text{new}} = X_{\text{old}} \cdot S_x, \quad Y_{\text{new}} = Y_{\text{old}} \cdot S_y$ &
+$X_{\text{new}} = X_{\text{old}} \cdot S_x, \quad Y_{\text{new}} = Y_{\text{old}} \cdot S_y, \quad Z_{\text{new}} = Z_{\text{old}} \cdot S_z$ \\
+\midrule
+\textbf{Matrix Form} &
+$\begin{bmatrix} X_{\text{new}} \\ Y_{\text{new}} \end{bmatrix} = \begin{bmatrix} S_x & 0 \\ 0 & S_y \end{bmatrix} \begin{bmatrix} X_{\text{old}} \\ Y_{\text{old}} \end{bmatrix}$ &
+$\begin{bmatrix} X_{\text{new}} \\ Y_{\text{new}} \\ Z_{\text{new}} \end{bmatrix} = \begin{bmatrix} S_x & 0 & 0 \\ 0 & S_y & 0 \\ 0 & 0 & S_z \end{bmatrix} \begin{bmatrix} X_{\text{old}} \\ Y_{\text{old}} \\ Z_{\text{old}} \end{bmatrix}$ \textit{(Add.)} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Solved Numericals}
+\begin{itemize}
+    \item \textbf{Ex 1 — 2D Square (Lec 7 Prob-01):} Square $A(0,3), B(3,3), C(3,0), D(0,0)$ with $S_x = 2, S_y = 3$:
+    \[
+    \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}
+    \begin{bmatrix} 0 & 3 & 3 & 0 \\ 3 & 3 & 0 & 0 \end{bmatrix}
+    = \begin{bmatrix} 0 & 6 & 6 & 0 \\ 9 & 9 & 0 & 0 \end{bmatrix}
+    \implies A'(0,9), \; B'(6,9), \; C'(6,0), \; D'(0,0)
+    \]
+    \vspace{0.2em}
+    \begin{center}
+    \begin{tikzpicture}[>=Stealth, scale=0.33]
+        \draw[->, thick] (-0.4,0) -- (4.8,0) node[right, font=\scriptsize]{$X$};
+        \draw[->, thick] (0,-0.4) -- (0,4.8) node[above, font=\scriptsize]{$Y$};
+        \draw[thick] (0,0) rectangle (3,3);
+        \fill (0,3) circle (4pt) node[left, font=\scriptsize]{$A(0,3)$};
+        \fill (3,3) circle (4pt) node[above right, font=\scriptsize]{$B(3,3)$};
+        \fill (3,0) circle (4pt) node[below, font=\scriptsize]{$C(3,0)$};
+        \fill (0,0) circle (4pt) node[below left, font=\scriptsize]{$D(0,0)$};
+        \draw[->, thick, LinkBlue] (6.2, 2.2) -- node[above, font=\scriptsize]{$S_x=2, S_y=3$} (10.5, 2.2);
+        \begin{scope}[xshift=12.5cm]
+            \draw[->, thick] (-0.4,0) -- (7.8,0) node[right, font=\scriptsize]{$X$};
+            \draw[->, thick] (0,-0.4) -- (0,10.2) node[above, font=\scriptsize]{$Y$};
+            \draw[thick, LinkBlue] (0,0) rectangle (6,9);
+            \fill (0,9) circle (4pt) node[left, font=\scriptsize]{$A'(0,9)$};
+            \fill (6,9) circle (4pt) node[above right, font=\scriptsize]{$B'(6,9)$};
+            \fill (6,0) circle (4pt) node[below, font=\scriptsize]{$C'(6,0)$};
+            \fill (0,0) circle (4pt) node[below left, font=\scriptsize]{$D'(0,0)$};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Ex 2 — 3D Point \& Object (Lec 8 Prob-01):}
+    \begin{itemize}
+        \item $P(2,3,4)$ with $(2,3,2) \implies (2\cdot 2,\; 3\cdot 3,\; 4\cdot 2) = P'(4,9,8)$।
+        \item $A(0,3,3), B(3,3,6), C(3,0,1), D(0,0,0)$ with $(2,3,3) \implies A'(0,9,9), B'(6,9,18), C'(6,0,3), D'(0,0,0)$।
+    \end{itemize}
+\end{itemize}

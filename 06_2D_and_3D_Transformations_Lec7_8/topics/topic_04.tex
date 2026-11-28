@@ -1,0 +1,72 @@
+\section{Reflection (2D \& 3D)}
+
+\subsection{Mirror Rule, Formulas \& Matrix}
+কোনো অক্ষ (2D) বা তলের (3D) সাপেক্ষে সমান আকারের বিপরীত প্রতিবিম্ব ($180^\circ$ rotation equivalence)। \textbf{Condition:} mirror অক্ষ/তলের লম্ব (অনুপস্থিত) coordinate-টির চিহ্ন ($+ \leftrightarrow -$) উল্টে যায়।
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\arraycolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{} l l X c @{}}
+\toprule
+\textbf{Space} & \textbf{Mirror} & \textbf{Equations} & \textbf{Matrix Form} \\
+\midrule
+\textbf{2D} & X-axis & $X' = X_{\text{old}}, \quad Y' = -Y_{\text{old}}$ & $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$ \\
+\textbf{2D} & Y-axis & $X' = -X_{\text{old}}, \quad Y' = Y_{\text{old}}$ & $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$ \\
+\textbf{2D} & Origin (Half rev.) & $X' = -X_{\text{old}}, \quad Y' = -Y_{\text{old}}$ & $\begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix}$ \\
+\midrule
+\textbf{3D} & XY Plane ($Z$ flips) & $X' = X_{\text{old}}, \quad Y' = Y_{\text{old}}, \quad Z' = -Z_{\text{old}}$ & $\text{diag}(1, 1, -1)$ \textit{(Add.)} \\
+\textbf{3D} & YZ Plane ($X$ flips) & $X' = -X_{\text{old}}, \quad Y' = Y_{\text{old}}, \quad Z' = Z_{\text{old}}$ & $\text{diag}(-1, 1, 1)$ \textit{(Add.)} \\
+\textbf{3D} & XZ Plane ($Y$ flips) & $X' = X_{\text{old}}, \quad Y' = -Y_{\text{old}}, \quad Z' = Z_{\text{old}}$ & $\text{diag}(1, -1, 1)$ \textit{(Add.)} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textit{(Additional)} $y=x$ রেখায় reflection হলে $X'=Y, \; Y'=X$, matrix $= \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$।
+
+\subsection{Solved Numericals}
+\begin{itemize}
+    \item \textbf{Ex 1 — 2D Triangle (Lec 7 Prob-01 \& 02):} $A(3,4), B(6,4), C(5,6)$:
+    \begin{itemize}
+        \item \textit{On X-axis ($Y'=-Y$):} $A'(3,-4), \; B'(6,-4), \; C'(5,-6)$
+        \item \textit{On Y-axis ($X'=-X$):} $A'(-3,4), \; B'(-6,4), \; C'(-5,6)$
+    \end{itemize}
+    \vspace{0.2em}
+    \begin{center}
+    \begin{tikzpicture}[>=Stealth, scale=0.36]
+        \draw[<->, thick] (-1,0) -- (6.2,0) node[right, font=\scriptsize]{$X$ (Mirror)};
+        \draw[<->, thick] (0,-7) -- (0,7) node[above, font=\scriptsize]{$Y$};
+        \draw[thick] (3,4) -- (6,4) -- (5,6) -- cycle;
+        \fill (3,4) circle (3.5pt) node[left, font=\scriptsize]{$A(3,4)$};
+        \fill (6,4) circle (3.5pt) node[right, font=\scriptsize]{$B(6,4)$};
+        \fill (5,6) circle (3.5pt) node[above, font=\scriptsize]{$C(5,6)$};
+        \draw[thick, LinkBlue] (3,-4) -- (6,-4) -- (5,-6) -- cycle;
+        \fill (3,-4) circle (3.5pt) node[left, font=\scriptsize]{$A'(3,-4)$};
+        \fill (6,-4) circle (3.5pt) node[right, font=\scriptsize]{$B'(6,-4)$};
+        \fill (5,-6) circle (3.5pt) node[below, font=\scriptsize]{$C'(5,-6)$};
+        \draw[dashed, SubtleGray] (3,4) -- (3,-4) (6,4) -- (6,-4) (5,6) -- (5,-6);
+        \node[font=\footnotesize] at (3.0, -8.3) {(a) Reflection on X-axis};
+
+        \begin{scope}[xshift=17.5cm]
+            \draw[<->, thick] (-6.8,0) -- (6.8,0) node[right, font=\scriptsize]{$X$};
+            \draw[<->, thick] (0,-1.5) -- (0,7) node[above, font=\scriptsize]{$Y$ (Mirror)};
+            \draw[thick] (3,4) -- (6,4) -- (5,6) -- cycle;
+            \fill (3,4) circle (3.5pt) node[below, font=\scriptsize]{$A$};
+            \fill (6,4) circle (3.5pt) node[right, font=\scriptsize]{$B$};
+            \fill (5,6) circle (3.5pt) node[above, font=\scriptsize]{$C$};
+            \draw[thick, LinkBlue] (-3,4) -- (-6,4) -- (-5,6) -- cycle;
+            \fill (-3,4) circle (3.5pt) node[below, font=\scriptsize]{$A'$};
+            \fill (-6,4) circle (3.5pt) node[left, font=\scriptsize]{$B'$};
+            \fill (-5,6) circle (3.5pt) node[above, font=\scriptsize]{$C'$};
+            \draw[dashed, SubtleGray] (5,6) -- (-5,6) (3,4) -- (-3,4);
+            \node[font=\footnotesize] at (0, -3.0) {(b) Reflection on Y-axis};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{Ex 2 — 3D Point \& Triangle (Lec 8 Prob-01 \& 02):}
+    \begin{itemize}
+        \item $P(3,4,2)$ on XY plane $\implies \text{diag}(1,1,-1)\cdot(3,4,2)^T = P'(3,4,-2)$।
+        \item $A(3,4,1), B(6,4,2), C(5,6,3)$:\\
+        \textbf{XY plane} $\to (3,4,-1), (6,4,-2), (5,6,-3)$ \quad $\vert$ \quad \textbf{XZ plane} $\to (3,-4,1), (6,-4,2), (5,-6,3)$।
+    \end{itemize}
+\end{itemize}

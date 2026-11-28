@@ -1,0 +1,31 @@
+\section{Image Processing vs Computer Graphics ও Computer Animation}
+
+\subsection{Image Processing vs Computer Graphics (Slide 5)}
+অনেকে \textit{Image Processing} এবং \textit{Computer Graphics}-কে এক মনে করলেও এদের কাজের দিক সম্পূর্ণ বিপরীত:
+\begin{itemize}
+    \item \textbf{Image Processing:} আগে থেকেই থাকা ডিজিটাল ছবি (ফটো, ক্যামেরা স্ক্যান, মেডিকেল স্ক্যান ইত্যাদি) নিয়ে কাজ করে। ছবির \textit{noise} দূর করা, \textit{edge detection}, \textit{contrast} বাড়ানো, অবজেক্ট \textit{segmentation} বা \textit{compression} করে ছবিকে উন্নত করে বা তথ্য বের করে। অর্থাৎ \textbf{Input = Image $\rightarrow$ Output = Improved image / extracted data}।
+    \item \textbf{Computer Graphics:} শূন্য থেকে বা গাণিতিক মডেল/ডেটা থেকে সম্পূর্ণ নতুন কৃত্রিম ছবি (\textit{synthetic visuals}) তৈরি করে। অর্থাৎ \textbf{Input = Models / Data $\rightarrow$ Output = New image / animation}।
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Aspect} & \textbf{Image Processing} & \textbf{Computer Graphics} \\
+\midrule
+\textbf{Core goal} & বাস্তব বা বিদ্যমান ছবি বিশ্লেষণ ও পরিবর্তন (\textit{Modify / analyze}) & গাণিতিক ডেটা থেকে নতুন ছবি তৈরি (\textit{Synthesize / generate}) \\
+\textbf{Direction} & \textit{Image $\rightarrow$ processed result} & \textit{Model / data $\rightarrow$ image} \\
+\textbf{Typical tasks} & \textit{Enhancement, restoration, analysis, compression} & \textit{Modeling, rendering, animation, visualization} \\
+\textbf{Nature} & \textit{Analysis \& transformation} & \textit{Creation \& synthesis} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Exam Note:} \textit{Image Processing}-এ ইনপুট থাকে একটি বাস্তব ছবি, আর \textit{Computer Graphics}-এ ইনপুট থাকে গাণিতিক মডেল বা বর্ণনা। \textit{(Additional)} অনেক আধুনিক অ্যাপ্লিকেশনে দুটো একসাথে ব্যবহৃত হয়, যেমন মেডিকেল স্ক্যান \textit{image processing} দিয়ে পরিষ্কার করে তার থেকে 3D মডেল তৈরি।
+
+\subsection{Computer Animation ও এর পার্থক্য (Slide 6)}
+\begin{itemize}
+    \item \textbf{Animation:} সময়ের সাথে পরপর ধারাবাহিক ছবি (\textit{frames}) দেখিয়ে গতির অনুভূতি (\textit{illusion of motion}) তৈরি করা।
+    \item \textbf{Computer Animation:} কম্পিউটারের মাধ্যমে স্বয়ংক্রিয় (\textit{automatic}) বা আংশিক স্বয়ংক্রিয়ভাবে (\textit{semi-auto\-matic}) সেই ফ্রেমগুলো তৈরি করা।
+    \item \textbf{মূল পার্থক্য:} \textbf{Computer Graphics} শেখায় \textbf{একটি স্থির ছবি কীভাবে আঁকতে হয়} (\textit{how to draw one image}), আর \textbf{Computer Animation} শেখায় \textbf{সময়ের সাথে সেই ছবি কীভাবে বদলাতে হয়} (\textit{motion, deformation, physics, camera movement})।
+\end{itemize}

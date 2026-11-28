@@ -1,0 +1,82 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.05cm, top=2.1cm, bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\babelprovide[import, onchar=ids fonts]{bengali}
+\babelcharproperty{"0964}{locale}{bengali}
+\babelcharproperty{"0965}{locale}{bengali}
+\babelcharproperty{"200C}{locale}{bengali}
+\babelcharproperty{"200D}{locale}{bengali}
+
+\babelfont{rm}[Renderer=HarfBuzz]{Latin Modern Roman}
+\babelfont[bengali]{rm}[Renderer=HarfBuzz, Script=Bengali]{Noto Serif Bengali}
+\babelfont{sf}[Renderer=HarfBuzz]{Latin Modern Sans}
+\babelfont[bengali]{sf}[Renderer=HarfBuzz, Script=Bengali]{Noto Sans Bengali}
+\babelfont{tt}[Renderer=HarfBuzz]{Latin Modern Mono}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, tabularx, array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{hyperref}
+
+\definecolor{LinkBlue}{HTML}{1D4ED8}
+\definecolor{SubtleGray}{HTML}{4B5563}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=LinkBlue,
+    urlcolor=LinkBlue,
+    pdftitle={Display Hardware, Raster and Vector Graphics - MidTerm Revision Notes},
+    pdfauthor={Shahriar Alom Masud}
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.45em}
+
+\linespread{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\extrarowheight}{2.5pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.35em, topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=0.3em, topsep=0.3em}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Display Hardware, Raster \& Vector Graphics}\\[0.35em]
+    {\small\color{SubtleGray} Lecture 02 (\texttt{Graphics\_02\_Vecot\_raster\_mri.pdf}) --- MidTerm Revision \& Exam Notes}
+\end{center}
+\vspace{0.3em}
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{0.5em}
+
+\section{Topics Covered \& Overview}
+
+ডিজিটাল ছবি স্ক্রিনে কীভাবে প্রদর্শিত হয় (\textbf{Display Hardware}), ছবি সংরক্ষণের দুটি প্রধান ধরন (\textbf{Raster} বনাম \textbf{Vector}), এবং প্রিন্ট বা স্ক্রিনের জন্য \textbf{Resolution / DPI / PPI} হিসাব --- এগুলোই Lecture 02-এর মূল বিষয়।
+
+\begin{enumerate}
+    \item \textbf{Display Hardware, CRT ও Raster Scan Display} --- Video/Hard-copy devices, CRT গঠন ও \textit{retrace}
+    \item \textbf{Raster (Bitmap) Graphics ও DPI / Resolution} --- \textit{Pixel} গ্রিড, \textit{scaling} সমস্যা ও \textit{DPI} নিয়ম
+    \item \textbf{Vector Graphics} --- গাণিতিক সূত্র, লাইন গঠন ও সুবিধা-অসুবিধা
+    \item \textbf{Raster vs Vector তুলনা ও Interactive Graphics Framework} --- পূর্ণাঙ্গ তুলনা ও \textit{Software/Hardware} কাঠামো
+    \item \textbf{Resolution, DPI ও PPI --- Solved Numericals} --- Slide 30-এর ৪টি সমাধানসহ অঙ্ক
+    \item \textbf{Quick Revision:} সব Formulas ও Conditions (শেষ পাতায়)
+\end{enumerate}
+
+\input{topics/topic_01}
+\input{topics/topic_02}
+\input{topics/topic_03}
+\input{topics/topic_04}
+\input{topics/topic_05}
+\input{topics/final_revision}
+
+\end{document}

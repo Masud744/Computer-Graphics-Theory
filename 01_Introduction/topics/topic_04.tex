@@ -1,0 +1,36 @@
+\section{Interactive Computer Graphics ও Enabling Hardware}
+
+\subsection{Interactive Computer Graphics ও ৩টি মূল Component (Slide 17)}
+\textbf{Interactive Computer Graphics}-এ ব্যবহারকারী তাৎক্ষণিক ভিজ্যুয়াল ফিডব্যাকের (\textit{rapid visual feedback}) মাধ্যমে স্ক্রিনের অবজেক্টের \textbf{content, structure} এবং \textbf{appearance} নিয়ন্ত্রণ করতে পারেন। একটি ইন্টারঅ্যাকটিভ গ্রাফিক্স সিস্টেমের ৩টি মৌলিক \textit{component} হলো:
+\begin{enumerate}
+    \item \textbf{Input:} ব্যবহারকারীর কাছ থেকে নির্দেশ বা ডেটা নেয় (যেমন \textit{mouse, tablet and stylus, multi-touch})।
+    \item \textbf{Processing (and Storage):} ইনপুট অনুযায়ী জ্যামিতিক মডেল পরিবর্তন করে, ডেটা সংরক্ষণ করে ও ছবি প্রসেস করে।
+    \item \textbf{Display / Output:} ফলাফল প্রদর্শন বা সংরক্ষণ করে (যেমন \textit{screen, paper-based printer, video recorder})।
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.85cm,
+    box/.style={rectangle, draw=black!75, rounded corners=2pt, minimum height=0.8cm, text width=2.85cm, align=center, font=\footnotesize},
+    arrow/.style={->, thick, LinkBlue}
+]
+\node[box] (user) {\textbf{User}\\(Controls scene)};
+\node[box, right=of user] (input) {\textbf{Input}\\Mouse, Touch, Stylus};
+\node[box, right=of input] (proc) {\textbf{Processing}\\(+ Storage)};
+\node[box, right=of proc] (disp) {\textbf{Display / Output}\\Screen, Printer};
+
+\draw[arrow] (user) -- (input);
+\draw[arrow] (input) -- (proc);
+\draw[arrow] (proc) -- (disp);
+\draw[arrow] (disp.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\scriptsize]{Rapid Visual Feedback} (user.south);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Enabling Modern Computer Graphics (Slides 18--19)}
+আধুনিক হার্ডওয়্যার গ্রাফিক্সের ব্যবহারকে ডেস্কটপের বাইরেও ছড়িয়ে দিয়েছে:
+\begin{itemize}
+    \item \textbf{Gesture ও Motion Tracking:} \textit{Xbox Kinect, Leap Motion, Nimble UX} (হাত বা শরীরের নড়াচড়ার মাধ্যমে ইনপুট)।
+    \item \textbf{Mobile, Touch ও Wearable Devices:} \textit{Apple iPhone, Samsung Galaxy S5, Samsung Galaxy Tab, Android Wear, Microsoft's first Surface, Microsoft PPI display}।
+    \item \textbf{Immersive VR/AR ও CAVE:} \textit{Brown's old Cave} (রুম-সাইজড ভার্চুয়াল পরিবেশ), \textit{Google Glass} (AR), \textit{Oculus Rift} ও \textit{Google Cardboard} (VR হেডসেট)।
+\end{itemize}

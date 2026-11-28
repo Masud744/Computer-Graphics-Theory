@@ -1,0 +1,55 @@
+\section{Computer Graphics পরিচিতি ও Major Areas}
+
+\subsection{মূল ধারণা ও Core Operations (Slides 2, 4)}
+কম্পিউটার সরাসরি কাগজে কলমে ছবি আঁকে না; বরং সংখ্যা ও জ্যামিতিক তথ্য দিয়ে ছবি তৈরি করে। \textbf{Computer Graphics} বলতে বোঝায় \textit{models} ও \textit{images}-এর \textbf{creation, storage ও manipulation}, এবং সেগুলোকে \textit{screen} বা \textit{hardcopy device}-এ (যেমন printer, plotter) প্রদর্শন করা।
+
+\begin{itemize}
+    \item \textbf{Model-এর উৎস:} কম্পিউটার গ্রাফিক্সের মডেলগুলো ৫ ধরনের ক্ষেত্র থেকে আসতে পারে --- \textit{physical, biological, mathematical, artistic}, এবং \textit{conceptual/abstract structures}।
+    \item \textbf{Core Operations:} (১) \textit{Creation} (গাণিতিকভাবে জ্যামিতিক বস্তু গঠন), (২) \textit{Manipulation} (আকার বা অবস্থান পরিবর্তন), (৩) \textit{Storage} (মেমোরিতে সংরক্ষণ), এবং (৪) \textit{Display} (স্ক্রিন বা প্রিন্টারে দেখানো)।
+\end{itemize}
+
+\subsection{Computer Graphics-এর ৩টি Major Area (Slide 3)}
+\begin{enumerate}
+    \item \textbf{Modeling:} কোনো বস্তুর \textit{shape} (আকৃতি) এবং \textit{appearance properties} (বাহ্যিক চেহারা) কম্পিউটারে সংরক্ষণযোগ্য উপায়ে গাণিতিকভাবে নির্দিষ্ট করা। এতে থাকে:
+    \begin{itemize}
+        \item \textit{Ordered 3D points} এবং বিন্দুগুলো যুক্ত করার \textbf{Interpolation Rule}।
+        \item বস্তুর গায়ে আলো কীভাবে প্রতিফলিত হবে তা নির্ধারণের \textbf{Reflection Model}।
+    \end{itemize}
+    \item \textbf{Rendering:} চিত্রকলা (\textit{art}) থেকে আসা শব্দ; 3D computer model থেকে আলো-ছায়া ও রঙ প্রয়োগ করে \textbf{shaded 2D image} তৈরি করার প্রক্রিয়া।
+    \item \textbf{Animation:} ধারাবাহিক ছবির \textit{sequence} দ্রুত দেখিয়ে গতির ভ্রম (\textit{illusion of motion}) তৈরি করা। এটি \textit{Modeling} ও \textit{Rendering} উভয়ই ব্যবহার করে, তবে অতিরিক্ত হিসেবে \textbf{movement over time} যুক্ত করে।
+\end{enumerate}
+
+\textbf{Coffee Mug উদাহরণ (Slide 3):} একটি \textit{coffee mug} কম্পিউটারে তৈরি করতে হলে \textit{Modeling} ধাপে সাজানো 3D বিন্দু, \textit{interpolation rule} ও \textit{reflection model} ঠিক করা হয়; \textit{Rendering} ধাপে আলো ফেলে shaded ছবি বানানো হয়; আর \textit{Animation} ধাপে সময়ের সাথে mug-টির নড়াচড়া দেখানো হয়।
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.8cm and 0.9cm,
+    box/.style={rectangle, draw=black!75, rounded corners=2pt, minimum height=0.85cm, text width=2.85cm, align=center, font=\footnotesize},
+    arrow/.style={->, thick, LinkBlue}
+]
+\node[box] (data) {Geometric Data\\(3D Points \& Rules)};
+\node[box, right=of data] (model) {\textbf{1. Modeling}\\Shape + Appearance};
+\node[box, right=of model] (render) {\textbf{2. Rendering}\\Shading + Lighting};
+\node[box, below=0.85cm of render, xshift=-1.8cm] (display) {Single Shaded Image\\(Screen / Hardcopy)};
+\node[box, below=0.85cm of render, xshift=1.8cm] (anim) {\textbf{3. Animation}\\Sequence over Time};
+
+\draw[arrow] (data) -- (model);
+\draw[arrow] (model) -- (render);
+\draw[arrow] (render) -- (display);
+\draw[arrow] (render) -- node[right, font=\scriptsize, xshift=2pt]{+ Motion} (anim);
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Feature} & \textbf{Modeling} & \textbf{Rendering} & \textbf{Animation} \\
+\midrule
+মূল কাজ & বস্তুর \textit{shape} ও \textit{appearance} গাণিতিকভাবে গঠন & 3D model থেকে \textit{shaded 2D image} তৈরি & \textit{Image sequence}-এ গতির \textit{illusion} তৈরি \\
+মূল উপাদান & \textit{3D points, interpolation, reflection model} & \textit{Lighting, shading, 3D model} & \textit{Modeling + Rendering + Movement over time} \\
+Output & সংরক্ষিত 3D \textit{model} & একটি স্থির \textit{shaded image} & সময়ের সাথে পরিবর্তনশীল ছবির ধারা \\
+\bottomrule
+\end{tabularx}
+\end{center}

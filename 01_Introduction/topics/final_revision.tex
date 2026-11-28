@@ -1,0 +1,33 @@
+\section{Quick Revision: All Formulas \& Conditions}
+
+\subsection{Master Concept \& Pipeline Cheat Sheet}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Topic / Concept} & \textbf{Core Summary (পরীক্ষায় মনে রাখার মূল কথা)} \\
+\midrule
+\textbf{Computer Graphics} & \textit{Creation, storage, manipulation} of models \& images + display on screen / hardcopy। \\
+\textbf{৩টি Major Area} & \textbf{Modeling} (shape + appearance) $\rightarrow$ \textbf{Rendering} (shaded 2D image) $\rightarrow$ \textbf{Animation} (+ movement over time)। \\
+\textbf{Image Processing vs CG} & IP: \textit{Real image $\rightarrow$ processed result} (analysis/enhancement); CG: \textit{Model/data $\rightarrow$ synthetic image}। \\
+\textbf{CG vs Animation} & CG = একটি স্থির ছবি আঁকা; Animation = সময়ের সাথে ছবি পরিবর্তন (\textit{motion, deformation, physics, camera})। \\
+\textbf{Interactive CG Loop} & \textit{Input} (mouse, touch) $\rightarrow$ \textit{Processing \& Storage} $\rightarrow$ \textit{Display/Output} $\rightarrow$ \textit{Rapid Visual Feedback}। \\
+\textbf{Graphics Pipeline} & মূল ইউনিট: \textbf{Triangles}; ৩ কাজ: (১) $3\text{D}\rightarrow 2\text{D}$ transform, (২) \textit{z-buffer} visibility, (৩) \textit{Shading}। \\
+\textbf{Coordinate \& LOD} & জ্যামিতিক হিসাব হয় $(x,y,z,w)$ 4D স্থানাঙ্কে ও $4\times 4$ ম্যাট্রিক্সে; দূরের বস্তুতে কম ত্রিভুজ (\textit{LOD})। \\
+\textbf{Key Terms} & \textit{Pixel} (ক্ষুদ্রতম বিন্দু), \textit{Vertex} (3D কোণা), \textit{Rasterization} (triangle $\rightarrow$ pixel), \textit{FPS} (frames/sec)। \\
+\textbf{4 Industry Drivers} & \textit{Movie} (quality/artistry), \textit{Game} (commodity GPU/interactivity), \textit{Medical} (precision), \textit{CAD} (high-end hardware)। \\
+\textbf{5 Applications} & \textit{Display of Information, Design, Simulation, Computer Art, Entertainment}। \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Important Conditions \& Rules (Quick Revision Checklist)}
+\begin{enumerate}
+    \item \textbf{Modeling-এর ২টি আবশ্যক অংশ:} যেকোনো 3D \textit{coffee mug} বা মডেল তৈরি করতে \textit{ordered 3D points}-এর সাথে \textbf{interpolation rule} (বিন্দু সংযোগের নিয়ম) এবং \textbf{reflection model} (আলোর প্রতিফলনের নিয়ম) থাকা প্রয়োজন।
+    \item \textbf{Animation-এর শর্ত:} শুধু \textit{Modeling} ও \textit{Rendering} দিয়ে \textit{Animation} হয় না --- এর সাথে অবশ্যই \textbf{movement over time} ও ক্রমান্বয়ে একাধিক \textit{frame} দেখানোর বিষয়টি যোগ হতে হবে।
+    \item \textbf{Direction Check (IP vs CG):} পরীক্ষায় পার্থক্য লিখতে গেলে ইনপুট-আউটপুট দিকটি স্পষ্ট রাখুন --- \textit{Image Processing} শুরু হয় \textit{existing image} থেকে, আর \textit{Computer Graphics} শুরু হয় \textit{model/data} থেকে।
+    \item \textbf{Pipeline Matrix Dimension:} জ্যামিতিক ট্রান্সফরমেশনের জন্য পাইপলাইন 3D-র বদলে $(x,y,z,w)$ অর্থাৎ \textbf{4D coordinates} ও \textbf{$4\times 4$ matrices} ব্যবহার করে, এবং তল ঢাকা পড়ার হিসাব রাখে \textbf{z-buffer}।
+    \item \textbf{LOD Performance Rule:} দূরত্ব $\uparrow \;\Rightarrow\;$ ত্রিভুজ সংখ্যা $\downarrow$ (\textit{fewer triangles}); দূরত্ব $\downarrow \;\Rightarrow\;$ ত্রিভুজ সংখ্যা $\uparrow$ (\textit{more triangles})।
+    \item \textbf{Accuracy vs Tricks Trap:} \textit{Games} ও \textit{Movies}-এ গতির জন্য বা শৈল্পিক কারণে \textit{rendering tricks} চলে, কিন্তু \textit{Medical Imaging \& Scientific Visualization}-এ \textbf{no cheating or tricks allowed}।
+\end{enumerate}
+

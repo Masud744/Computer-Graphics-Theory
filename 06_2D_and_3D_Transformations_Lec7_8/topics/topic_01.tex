@@ -1,0 +1,79 @@
+\section{Translation (2D \& 3D)}
+
+\subsection{Formula \& Matrix}
+কোনো object-এর shape, size বা angle না বদলে শুধু অবস্থান (\textbf{position}) সরাতে পুরোনো coordinate-এর সাথে shift vector $(T_x, T_y)$ বা $(T_x, T_y, T_z)$ যোগ করা হয়।
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arraycolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{} l >{\hsize=0.88\hsize}X >{\hsize=1.12\hsize}X @{}}
+\toprule
+\textbf{Method} & \textbf{2D Translation (Lec 7 pp.\ 3--4)} & \textbf{3D Translation (Lec 8 pp.\ 3--4)} \\
+\midrule
+\textbf{Formula} &
+$X_{\text{new}} = X_{\text{old}} + T_x$ \newline
+$Y_{\text{new}} = Y_{\text{old}} + T_y$ &
+$X_{\text{new}} = X_{\text{old}} + T_x$ \newline
+$Y_{\text{new}} = Y_{\text{old}} + T_y$ \newline
+$Z_{\text{new}} = Z_{\text{old}} + T_z$ \\
+\midrule
+\textbf{Vector Form} &
+$\begin{bmatrix} X_{\text{new}} \\ Y_{\text{new}} \end{bmatrix} = \begin{bmatrix} X_{\text{old}} \\ Y_{\text{old}} \end{bmatrix} + \begin{bmatrix} T_x \\ T_y \end{bmatrix}$ &
+$\begin{bmatrix} X_{\text{new}} \\ Y_{\text{new}} \\ Z_{\text{new}} \end{bmatrix} = \begin{bmatrix} X_{\text{old}} \\ Y_{\text{old}} \\ Z_{\text{old}} \end{bmatrix} + \begin{bmatrix} T_x \\ T_y \\ T_z \end{bmatrix}$ \\
+\midrule
+\textbf{Homogeneous} \textit{(Add.)} &
+$\begin{bmatrix} X_{\text{new}} \\ Y_{\text{new}} \\ 1 \end{bmatrix} = \begin{bmatrix} 1 & 0 & T_x \\ 0 & 1 & T_y \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} X_{\text{old}} \\ Y_{\text{old}} \\ 1 \end{bmatrix}$ &
+$\begin{bmatrix} X_{\text{new}} \\ Y_{\text{new}} \\ Z_{\text{new}} \\ 1 \end{bmatrix} = \begin{bmatrix} 1 & 0 & 0 & T_x \\ 0 & 1 & 0 & T_y \\ 0 & 0 & 1 & T_z \\ 0 & 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} X_{\text{old}} \\ Y_{\text{old}} \\ Z_{\text{old}} \\ 1 \end{bmatrix}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{0.3em}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.72]
+    \draw[->, thick] (0,0) -- (4.2,0) node[right, font=\small]{$X$};
+    \draw[->, thick] (0,0) -- (0,3.6) node[above, font=\small]{$Y$};
+    \coordinate (O2) at (1.2, 1.2);
+    \coordinate (O2p) at (3.1, 2.8);
+    \fill (O2) circle (2.4pt) node[below right, font=\scriptsize]{$O(X_{\text{old}},Y_{\text{old}})$};
+    \fill (O2p) circle (2.4pt) node[above, font=\scriptsize]{$O'(X_{\text{new}},Y_{\text{new}})$};
+    \draw[->, thick, LinkBlue] (O2) -- (O2p);
+    \draw[dashed, SubtleGray] (1.2,0) node[below, font=\scriptsize]{$X_{\text{old}}$} -- (O2) -- (0,1.2) node[left, font=\scriptsize]{$Y_{\text{old}}$};
+    \draw[dashed, SubtleGray] (3.1,0) node[below, font=\scriptsize]{$X_{\text{new}}$} -- (O2p) -- (0,2.8) node[left, font=\scriptsize]{$Y_{\text{new}}$};
+    \draw[<->, thin] (1.2, 0.5) -- node[below, font=\scriptsize]{$T_x$} (3.1, 0.5);
+    \draw[<->, thin] (0.5, 1.2) -- node[left, font=\scriptsize]{$T_y$} (0.5, 2.8);
+    \node[font=\footnotesize] at (2.1, -0.85) {(a) 2D Translation};
+
+    \begin{scope}[xshift=7.4cm, yshift=0.5cm]
+        \draw[->, thick] (0,0) -- (3.8,0) node[right, font=\small]{$X$};
+        \draw[->, thick] (0,0) -- (0,3.1) node[above, font=\small]{$Y$};
+        \draw[->, thick] (0,0) -- (-1.4,-0.95) node[below left, font=\small]{$Z$};
+        \coordinate (O3) at (0.6, 0.8);
+        \coordinate (O3p) at (2.7, 2.3);
+        \fill (O3) circle (2.4pt) node[left, font=\scriptsize]{$O(X,Y,Z)$};
+        \fill (O3p) circle (2.4pt) node[above, font=\scriptsize]{$O'(X',Y',Z')$};
+        \draw[->, thick, LinkBlue] (O3) -- node[above left, font=\scriptsize]{$T=(T_x,T_y,T_z)$} (O3p);
+        \node[font=\footnotesize] at (1.3, -1.35) {(b) 3D Translation};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Solved Numericals}
+\begin{itemize}
+    \item \textbf{Ex 1 — Circle (Lec 7 Prob-01):} Center $(1,4)$, radius $r=10$, shift $(T_x,T_y)=(5,1)$:
+    \[
+    X_{\text{new}} = 1+5 = 6, \quad Y_{\text{new}} = 4+1 = 5 \quad \text{অথবা} \quad
+    \begin{bmatrix} 1 & 0 & 5 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 4 \\ 1 \end{bmatrix} = \begin{bmatrix} 6 \\ 5 \\ 1 \end{bmatrix}
+    \]
+    নতুন center $(6,5)$, radius $10$ অপরিবর্তিত।
+
+    \item \textbf{Ex 2 — Square \& Negative Shift (Lec 7 Prob-02):} Square $A(0,3), B(3,3), C(3,0), D(0,0)$-কে $(1,1)$ দিয়ে সরিয়ে: $A'(1,4), B'(4,4), C'(4,1), D'(1,1)$। এবং $B(4,2)$-কে $(-2,3)$ দিলে $B'(2,5)$।
+
+    \item \textbf{Ex 3 — 3D Points \& Cube (Lec 8 Prob-01, 02):}
+    \begin{itemize}
+        \item $A(2,3,4)$ with $(1,2,3) \implies \begin{bmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 2 \\ 3 \\ 4 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ 5 \\ 7 \\ 1 \end{bmatrix} \implies A'(3,5,7)$।
+        \item $A(0,3,1), B(3,3,2), C(3,0,0), D(0,0,0)$ with $(1,1,2) \implies A'(1,4,3), B'(4,4,4), C'(4,1,2), D'(1,1,2)$।
+        \item \textit{Cube (Prob-02):} $(T_x,T_y,T_z)=(2,4,6)$ যোগ করলে: $O(0,0,0)\to O'(2,4,6)$, $A(0,4,0)\to A'(2,8,6)$, $B(0,4,4)\to B'(2,8,10)$, $C(4,4,0)\to C'(6,8,6)$, $D(4,4,4)\to D'(6,8,10)$, $E(4,0,0)\to E'(6,4,6)$, $F(0,0,4)\to F'(2,4,10)$, $G(4,0,4)\to G'(6,4,10)$।
+    \end{itemize}
+\end{itemize}

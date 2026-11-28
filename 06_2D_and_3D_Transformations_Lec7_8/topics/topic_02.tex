@@ -1,0 +1,92 @@
+\section{Rotation (2D \& 3D)}
+
+Object-কে আকার না বদলে একটি নির্দিষ্ট কোণ $\theta$-তে ঘোরানো (positive $\theta$ = anticlockwise / CCW; negative $\theta$ = clockwise / CW)।
+
+\subsection{2D Rotation Derivation (Polar Proof — Lec 7 pp.\ 10--12)}
+ধরি $P(x, y)$ origin থেকে $r$ দূরত্বে ও $\phi$ কোণে অবস্থিত; CCW-তে $\theta$ কোণে ঘোরালে নতুন বিন্দু $P'(x', y')$:
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.82]
+    \draw[->, thick] (-0.3,0) -- (4.0,0) node[right, font=\small]{$X$};
+    \draw[->, thick] (0,-0.3) -- (0,3.8) node[above, font=\small]{$Y$};
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (3.0, 1.4);
+    \coordinate (Pp) at (1.4, 3.0);
+    \draw[thick] (O) -- node[below right, font=\scriptsize]{$r$} (P);
+    \draw[thick, LinkBlue] (O) -- node[above left, font=\scriptsize]{$r$} (Pp);
+    \draw[->, thick, LinkBlue] (3.15, 1.47) arc[start angle=25, end angle=65, radius=3.3] node[midway, above right, font=\scriptsize]{$\theta$};
+    \fill (P) circle (2.2pt) node[right, font=\scriptsize]{$P(x,y)$};
+    \fill (Pp) circle (2.2pt) node[above right, font=\scriptsize]{$P'(x',y')$};
+    \draw[dashed, SubtleGray] (3.0,0) node[below, font=\scriptsize]{$x$} -- (P) -- (0,1.4) node[left, font=\scriptsize]{$y$};
+    \draw[dashed, SubtleGray] (1.4,0) node[below, font=\scriptsize]{$x'$} -- (Pp) -- (0,3.0) node[left, font=\scriptsize]{$y'$};
+    \draw[thin] (0.95,0) arc[start angle=0, end angle=25, radius=0.95] node[midway, right, font=\scriptsize]{$\phi$};
+    \draw[thin] (1.35, 0.63) arc[start angle=25, end angle=65, radius=1.5] node[midway, above right, font=\scriptsize]{$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{align*}
+x &= r\cos\phi, \qquad y = r\sin\phi \\
+x' &= r\cos(\phi + \theta) = r\cos\phi\cos\theta - r\sin\phi\sin\theta = x\cos\theta - y\sin\theta \\
+y' &= r\sin(\phi + \theta) = r\sin\phi\cos\theta + r\cos\phi\sin\theta = x\sin\theta + y\cos\theta
+\end{align*}
+\[
+\begin{bmatrix} X_{\text{new}} \\ Y_{\text{new}} \end{bmatrix}
+=
+\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}
+\begin{bmatrix} X_{\text{old}} \\ Y_{\text{old}} \end{bmatrix}
+\qquad \text{Homogeneous \textit{(Add.)}:} \quad
+R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}
+\]
+
+\subsection{3D Rotation: X, Y ও Z-Axis (Lec 8 pp.\ 8--14)}
+যে অক্ষ ঘিরে rotation হয় সেটি স্থির থাকে, আর বাকি দুটি অক্ষ cyclic order ($X \to Y \to Z \to X$)-এ ঘোরে:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\arraycolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{} l X c @{}}
+\toprule
+\textbf{Axis} & \textbf{Equations (Lec 8 pp.\ 11--14)} & \textbf{3$\times$3 Matrix Form \textit{(Additional)}} \\
+\midrule
+\textbf{X-axis} ($X$ fixed) &
+$X' = X, \quad Y' = Y\cos\theta - Z\sin\theta, \quad Z' = Y\sin\theta + Z\cos\theta$ &
+$\begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$ \\
+\midrule
+\textbf{Y-axis} ($Y$ fixed) &
+$X' = Z\sin\theta + X\cos\theta, \quad Y' = Y, \quad Z' = \mathbf{Z}\cos\theta - X\sin\theta^{\,*}$ &
+$\begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$ \\
+\midrule
+\textbf{Z-axis} ($Z$ fixed) &
+$X' = X\cos\theta - Y\sin\theta, \quad Y' = X\sin\theta + Y\cos\theta, \quad Z' = Z$ &
+$\begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textit{*Typo Note:} \texttt{Lecture 8} (p.\ 12)-এ $Z_{\text{new}} = Y_{\text{old}}\cos\theta - X_{\text{old}}\sin\theta$ লেখা আছে; সঠিকটি $Z_{\text{old}}\cos\theta - X_{\text{old}}\sin\theta$।
+
+\subsection{Solved Numericals}
+\begin{itemize}
+    \item \textbf{Ex 1 — 2D Line $30^\circ$ CCW (Lec 7 Prob-01):} Line $(0,0) \to (4,4)$, $\theta=30^\circ$: Origin $(0,0)$ স্থির থাকে।
+    \[
+    \begin{bmatrix} X_{\text{new}} \\ Y_{\text{new}} \end{bmatrix}
+    = \begin{bmatrix} \cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ \end{bmatrix} \begin{bmatrix} 4 \\ 4 \end{bmatrix}
+    = \begin{bmatrix} 4(\sqrt{3}/2) - 4(1/2) \\ 4(1/2) + 4(\sqrt{3}/2) \end{bmatrix}
+    = \begin{bmatrix} 1.46 \\ 5.46 \end{bmatrix}
+    \]
+
+    \item \textbf{Ex 2 — 2D Triangle $90^\circ$ CCW (Lec 7 Prob-02):} $A(0,0), B(1,0), C(1,1)$, $\theta = 90^\circ$:
+    \[
+    \begin{bmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+    \begin{bmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 1 & 1 & 1 \end{bmatrix}
+    = \begin{bmatrix} 0 & 0 & -1 \\ 0 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix}
+    \implies A'(0,0), \; B'(0,1), \; C'(-1,1)
+    \]
+
+    \item \textbf{Ex 3 — 3D Point $(1, 2, 3)$ by $90^\circ$ (Lec 8 Prob-01):}
+    \begin{itemize}
+        \item \textit{X-axis:} $R_x(90^\circ)(1,2,3)^T = (1,\; 2(0)-3(1),\; 2(1)+3(0))^T = (1, -3, 2)$
+        \item \textit{Y-axis:} $R_y(90^\circ)(1,2,3)^T = (3(1)+1(0),\; 2,\; 3(0)-1(1))^T = (3, 2, -1)$
+        \item \textit{Z-axis:} $R_z(90^\circ)(1,2,3)^T = (1(0)-2(1),\; 1(1)+2(0),\; 3)^T = (-2, 1, 3)$
+    \end{itemize}
+\end{itemize}

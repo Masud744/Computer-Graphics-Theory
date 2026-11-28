@@ -1,0 +1,53 @@
+\section{Raster vs Vector তুলনা ও Interactive Graphics Framework}
+
+\subsection{Raster Graphics vs Vector Graphics (Slides 14, 26--28)}
+পরীক্ষায় পার্থক্য ও সুবিধা-অসুবিধা সংক্রান্ত প্রশ্নের জন্য নিচের সম্পূর্ণ তুলনাটি গুরুত্বপূর্ণ:
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Feature} & \textbf{Raster Graphics} & \textbf{Vector Graphics} \\
+\midrule
+\textbf{মূল উপাদান} & \textit{Grid of pixels} (বিন্দু-ভিত্তিক / \textit{pixel-oriented}) & \textit{Paths} ও গাণিতিক সমীকরণ (\textit{object-oriented}) \\
+\textbf{Resolution ও Scaling} & \textit{Resolution-dependent}; বড় করলে \textit{sharpness} নষ্ট হয় (\textit{aliasing / quantization error}) & \textit{Resolution-independent}; যত বড়ই হোক মসৃণ ও ধারালো থাকে \\
+\textbf{Scan Conversion} & আবশ্যক --- \textit{endpoints} থেকে প্রতিটি \textit{pixel} হিসাব করতে হয় & প্রয়োজন নেই (\textit{scan conversion not required}) \\
+\textbf{Curves ও Lines} & পিক্সেল অনুমানের (\textit{pixel approximation}) মাধ্যমে আঁকে & অবিচ্ছিন্ন ও মসৃণ রেখা (\textit{continuous \& smooth lines}) আঁকে \\
+\textbf{Refresh ও Complexity} & \textit{Refresh} ছবির জটিলতার ওপর নির্ভরশীল নয় (সীমাহীন জটিলতা সম্ভব) & \textit{Primitives} খুব বেশি হলে \textit{vector display flicker} করে (\textit{refresh rate} দ্বারা সীমিত) \\
+\textbf{খরচ ও মেমোরি} & দাম কম; কিন্তু ফাইল সাইজ বড় (\textit{depends on quality}) & দাম বেশি; ফাইল সাইজ তুলনামূলক অনেক ছোট \\
+\textbf{Color ও ব্যবহার} & বাস্তব রঙ, \textit{textures} ও ফটোগ্রাফের জন্য সেরা & সূক্ষ্ম লাইন ড্রয়িং, লোগো ও ফন্টের জন্য সেরা \\
+\textbf{File Extensions} & \texttt{.BMP, .TIF, .GIF, .JPG, .PNG, .PSD} & \texttt{.SVG, .EPS, .PDF, .AI, .DXF, .WMF} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Conceptual Framework for Interactive Graphics (Slide 29)}
+পাঁচ দশক ধরে ব্যবহৃত হলেও আধুনিক গ্রাফিক্স সিস্টেম এখনও নিচের \textit{Software--Hardware} কাঠামো অনুসরণ করে:
+\begin{itemize}
+    \item \textbf{Graphics Library / Package:} এটি \textit{Application program} এবং \textit{Display hardware (Graphics System / GPU)}-এর মাঝে মধ্যস্থতাকারী (\textit{intermediary}) হিসেবে কাজ করে।
+    \item \textbf{Application Program ও Model:} \textit{Application model / database}-এ জ্যামিতিক তথ্যের পাশাপাশি প্রচুর \textit{non-graphical data} (যেমন অবজেক্টের বৈশিষ্ট্য বা ডেটা) থাকে। প্রোগ্রামটি গ্রাফিক্স লাইব্রেরি কল করে মডেলকে দৃশ্যমান ছবিতে (\textit{views}) রূপান্তর করে।
+    \item \textbf{User Interaction:} ব্যবহারকারী ইনপুট দিলে ছবির (\textit{image}) অথবা মডেলে থাকা ডেটার (\textit{model}) পরিবর্তন ঘটে।
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    box/.style={rectangle, draw=black!75, rounded corners=2pt, minimum height=0.95cm, text width=2.32cm, align=center, font=\scriptsize},
+    arrow/.style={<->, thick, LinkBlue}
+]
+\node[box] (db) {\textbf{Application}\\Model / Database};
+\node[box, right=0.5cm of db] (app) {\textbf{Application}\\Program};
+\node[box, right=0.5cm of app] (lib) {\textbf{Graphics}\\Library};
+\node[box, right=0.85cm of lib] (gpu) {\textbf{Graphics}\\\textbf{System} (GPU)};
+\node[box, right=0.5cm of gpu] (io) {\textbf{Display \& Input}\\Monitor, Mouse, KB};
+
+\draw[arrow] (db) -- (app);
+\draw[arrow] (app) -- (lib);
+\draw[->, thick, LinkBlue] (lib) -- (gpu);
+\draw[arrow] (gpu) -- (io);
+
+\draw[dashed, thick, black!70] ([xshift=0.42cm, yshift=0.95cm]lib.east) -- ([xshift=0.42cm, yshift=-0.85cm]lib.east);
+\node[above, font=\footnotesize\bfseries] at (4.0, 0.9) {$\longleftarrow$ Software};
+\node[above, font=\footnotesize\bfseries] at (9.6, 0.9) {Hardware $\longrightarrow$};
+\end{tikzpicture}
+\end{center}

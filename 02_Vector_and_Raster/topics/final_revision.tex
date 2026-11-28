@@ -1,0 +1,30 @@
+\section{Quick Revision: All Formulas \& Conditions}
+
+\subsection{Master Formula \& Concept Cheat Sheet}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Concept / Formula} & \textbf{Key Expression \& Summary} \\
+\midrule
+\textbf{Display Devices} & Video: CRT, LCD, LED; \quad Hard-copy: Ink-jet, Laser, Film, Electrostatic, Pen plotter। \\
+\textbf{CRT Components} & Electron gun $\rightarrow$ Control grid $\rightarrow$ Focusing $\rightarrow$ X/Y deflection $\rightarrow$ Phosphor screen। \\
+\textbf{Raster Scan} & বাম-থেকে-ডান \textit{scan line}; \textit{frame/refresh buffer}-এ ছবি থাকে; হার $60\text{--}80\text{ Hz}$। \\
+\textbf{Pixel Requirement} & $\text{Pixels} = \text{Inches} \times \text{DPI}$; \quad $\text{Total Pixels} = W_{\text{px}} \times H_{\text{px}}$। \\
+\textbf{Effective PPI} & $\text{PPI} = \dfrac{\sqrt{W_{\text{px}}^2 + H_{\text{px}}^2}}{\text{Diagonal (inches)}}$। \\
+\textbf{Print DPI Check} & $\text{DPI}_W = \dfrac{W_{\text{px}}}{W_{\text{in}}}$, \; $\text{DPI}_H = \dfrac{H_{\text{px}}}{H_{\text{in}}}$ (সীমিত দিকটিই প্রকৃত সর্বোচ্চ DPI)। \\
+\textbf{Raster vs Vector} & Raster = \textit{pixel grid} (photo-friendly, \textit{resolution-dependent}); Vector = \textit{math formulas} (logos, \textit{resolution-independent})। \\
+\textbf{Interactive Framework} & \textit{Application Model $\leftrightarrow$ Application Program $\leftrightarrow$ Graphics Library $\rightarrow$ GPU $\leftrightarrow$ Hardware}। \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Important Conditions \& Rules (Quick Revision Checklist)}
+\begin{enumerate}
+    \item \textbf{CRT Refresh Condition:} \textit{Phosphor}-এর আলো দ্রুত মিলিয়ে যায় বলে ছবি স্থির রাখতে \textit{raster scan}-এ সাধারণত \textbf{60--80 frames/sec (Hz)} হারে \textit{refresh} করতে হয়।
+    \item \textbf{Retrace Difference:} একই \textit{frame}-এর পরের লাইনে যাওয়া হলো \textit{Horizontal retrace}; আর একদম নিচ থেকে আবার ওপরের শুরুতে ফিরে আসা হলো \textit{Vertical retrace}।
+    \item \textbf{DPI Standards:} মনিটর বা ওয়েব ছবির সাধারণ মান \textbf{72 DPI}, কিন্তু প্রিন্টারের উচ্চমানের প্রিন্টের জন্য \textbf{300 DPI} বা \textbf{600 DPI} প্রয়োজন।
+    \item \textbf{Scaling Artifacts:} \textit{Raster} ছবি বড় করলে খাঁজকাটা কিনারা (\textit{aliasing / quantization error}) বা ঝাপসা ভাব আসে; ভেক্টর ছবি সমীকরণ থেকে পুনরায় আঁকা হয় বলে কখনোই ফাটে না।
+    \item \textbf{Vector Limitation:} ভেক্টর গ্রাফিক্সের রঙের মান (\textit{color gradations}) সীমিত, ফটোগ্রাফের জন্য ভালো নয়, এবং অনেক বেশি \textit{primitives} হলে ভেক্টর ডিসপ্লে \textit{flicker} করে।
+    \item \textbf{Graphics Library Role:} \textit{Graphics Library} সফটওয়্যার অংশ (\textit{Application program}) ও হার্ডওয়্যার অংশের (\textit{Graphics System / GPU}) মধ্যে মধ্যস্থতাকারী হিসেবে কাজ করে।
+\end{enumerate}

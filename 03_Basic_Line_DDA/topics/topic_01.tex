@@ -1,0 +1,30 @@
+\section{Line Equations ও Naive Line Drawing}
+
+\subsection{সরলরেখার মৌলিক সমীকরণ (Slides 2--4)}
+একটি দৃশ্যে (\textit{scene}) একটি \textit{line segment}-কে তার দুই প্রান্তবিন্দু $(x_1, y_1)$ এবং $(x_2, y_2)$ দিয়ে সংজ্ঞায়িত করা হয়। এই দুই বিন্দুর মধ্যবর্তী পিক্সেলগুলো হিসাব করে সরলরেখা আঁকা হয়:
+\[
+    y = m x + b, \qquad m = \frac{y_2 - y_1}{x_2 - x_1}, \qquad b = y_1 - m x_1
+\]
+এখানে $m$ হলো \textbf{slope} (ঢাল) এবং $b$ হলো \textbf{y-intercept}। যেমন $m = 2$ মানে $X$-অক্ষে প্রতি $1$ একক পরিবর্তনে $Y$-অক্ষে $2$ একক পরিবর্তন হয়।
+
+\subsection{Naive (Direct) Line Drawing ও এর সমস্যা (Slides 5--10)}
+সবচেয়ে সহজ পদ্ধতি হলো বাম প্রান্ত $x_1$ থেকে শুরু করে ডান প্রান্ত $x_2$ পর্যন্ত প্রতি ধাপে $x$ এক করে বাড়ানো, সরাসরি $y = mx + b$ হিসাব করা, এবং নিকটতম পূর্ণসংখ্যায় \textit{round} করে পিক্সেল বসানো:
+\begin{verbatim}
+For x = x1 to x2
+    y = m * x + b
+    PlotPixel(x, round(y))
+End;
+\end{verbatim}
+
+\textbf{উদাহরণ (Slides 7--8):} $(2, 2)$ থেকে $(7, 5)$ পর্যন্ত সরলরেখার জন্য:
+\[
+    m = \frac{5 - 2}{7 - 2} = \frac{3}{5} = 0.6, \qquad b = 2 - \frac{3}{5}\times 2 = \frac{4}{5} = 0.8
+\]
+অতএব $x = 3, 4, 5, 6$ বসিয়ে পাওয়া যায়:
+\[
+    y(3) = 2\tfrac{3}{5} \to 3, \quad y(4) = 3\tfrac{1}{5} \to 3, \quad y(5) = 3\tfrac{4}{5} \to 4, \quad y(6) = 4\tfrac{2}{5} \to 4
+\]
+অর্থাৎ পিক্সেলগুলো হবে $(2,2), (3,3), (4,3), (5,4), (6,4), (7,5)$।
+
+\textbf{কেন এই পদ্ধতি অকার্যকর?} দৃশ্যে হাজার হাজার লাইন খুব দ্রুত আঁকতে হয় (\textit{lightning fast}) এবং \textit{jaggies} এড়াতে হয় (Slide 9)। কিন্তু সরাসরি $y = mx + b$ ব্যবহার করলে \textbf{প্রতি iteration-এ ১টি floating-point গুণ, ১টি যোগ এবং ১টি round} অপারেশন লাগে --- যা প্রচুর সময় নষ্ট করে।
+

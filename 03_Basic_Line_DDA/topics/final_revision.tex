@@ -1,0 +1,30 @@
+\newpage
+\section{Quick Revision: All Formulas \& Conditions}
+
+\subsection{Master Formula \& Slope Cheat Sheet}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Concept / Case} & \textbf{Formula \& Action} \\
+\midrule
+\textbf{Line Slope \& Intercept} & $m = \dfrac{y_2 - y_1}{x_2 - x_1}$, \quad $b = y_1 - m x_1$, \quad $y = mx + b$ \\[0.35em]
+\textbf{Naive Line Cost} & প্রতি ধাপে $1$ float multiplication + $1$ addition + $1$ rounding (ধীর) \\[0.25em]
+\textbf{DDA ($|m| \le 1$)} & $x$ বরাবর $1$ ধাপ এগোবে: $x_{k+1} = x_k \pm 1$, \quad $y_{k+1} = y_k \pm m$ \\[0.25em]
+\textbf{DDA ($|m| > 1$)} & $y$ বরাবর $1$ ধাপ এগোবে: $y_{k+1} = y_k \pm 1$, \quad $x_{k+1} = x_k \pm \dfrac{1}{m}$ \\[0.4em]
+\textbf{Universal General DDA} \textit{(Add.)} & $\text{steps} = \max(|\Delta x|, |\Delta y|)$, \; $x_{\text{inc}} = \dfrac{\Delta x}{\text{steps}}$, \; $y_{\text{inc}} = \dfrac{\Delta y}{\text{steps}}$ \\[0.4em]
+\textbf{Pixel Plotting} & প্রতিটি $(x_k, y_k)$ কে \texttt{PlotPixel(round($x_k$), round($y_k$))} দিয়ে বসানো হয় \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Important Conditions \& Rules (Quick Revision Checklist)}
+\begin{enumerate}
+    \item \textbf{DDA-র মূল সুবিধা (Incremental Logic):} $y_{i+1} = y_i + m$ হওয়ায় $y = mx + b$-এর মতো প্রতি ধাপে গুণ (\textit{multiplication}) করতে হয় না, ফলে \textit{naive} পদ্ধতির চেয়ে অনেক দ্রুত।
+    \item \textbf{কোন অক্ষে $1$ বাড়বে?} ঢাল $|m| \le 1$ হলে $X$-অক্ষ ধরে $1$ করে বাড়াতে হবে (নইলে $|m| > 1$-এ রেখায় ফাঁক পড়বে); আর $|m| > 1$ হলে $Y$-অক্ষ ধরে $1$ করে বাড়াতে হবে।
+    \item \textbf{Negative Slope Direction Trap:} স্লাইডে $m < 0$ হলে ডান-থেকে-বামে ($\Delta x = -1$) ধরে $y_{k+1} = y_k - m$ লেখা হয়েছে; কিন্তু শুরু থেকে শেষ বিন্দুতে $x_0 < x_1$ হলে (বাম-থেকে-ডানে) $\Delta x = +1$ ধরে $y_{k+1} = y_k + m$ (অর্থাৎ $y$ কমবে) ব্যবহার করুন।
+    \item \textbf{Half-Up Rounding:} ভগ্নাংশ $.5$ এলে (যেমন $20.5$ বা $9.5$) পরবর্তী পূর্ণসংখ্যায় \textit{round} করুন ($20.5 \to 21$, $9.5 \to 10$) --- এটি Slide 20-এর সমাধানের সাথে সামঞ্জস্যপূর্ণ।
+    \item \textbf{DDA-এর ২টি বড় সমস্যা:} (১) \textit{Floating-point arithmetic} ও \textit{rounding} সময়সাপেক্ষ ও হার্ডওয়্যার-বান্ধব নয়; (২) লম্বা রেখায় বারবার \textit{round-off error} জমে লাইন আসল পথ থেকে সরে (\textit{drift}) যেতে পারে।
+    \item \textbf{Slide Typo Alerts:} Slide 18-এ ``\textit{Slope >= -1}'' আসলে \textbf{Slope $>$ 1}, এবং Slide 20-এ $m$-এর হরে $(20-20)$ আসলে $(20-10)$ হবে।
+\end{enumerate}

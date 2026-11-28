@@ -1,0 +1,24 @@
+\section{Key Graphics Concepts Overview}
+
+কোর্সের পরবর্তী অধ্যায়গুলোতে (\textit{Line/Circle drawing, Transformations, Rendering}) নিচের ৮টি মৌলিক \textit{concept} বারবার ব্যবহৃত হবে (Slide 21):
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Concept} & \textbf{Slide Definition} & \textbf{সহজ ব্যাখ্যা ও সম্পর্ক} \\
+\midrule
+\textbf{Pixel} & \textit{Smallest dot on the screen} & স্ক্রিনের ক্ষুদ্রতম আলোকিত বিন্দু (\textit{Picture Element}); সব 2D ছবি পিক্সেলের গ্রিড দিয়ে গঠিত। \\
+\textbf{Rasterization} & \textit{Converting triangles into pixels} & গাণিতিক আকার বা ত্রিভুজকে স্ক্রিনের পিক্সেল গ্রিডে রূপান্তর করার প্রক্রিয়া। \\
+\textbf{Vertex} & \textit{A 3D point (corner of a triangle)} & 3D স্থানে একটি বিন্দু; একাধিক \textit{vertex} যুক্ত হয়ে ত্রিভুজ বা \textit{polygon} গঠিত হয়। \\
+\textbf{Transformation} & \textit{Moving, rotating, scaling objects} & বস্তুর অবস্থান, ঘূর্ণন বা আকার বদলানোর গাণিতিক প্রক্রিয়া (\textit{Translation, Rotation, Scaling} ইত্যাদি)। \\
+\textbf{Projection} & \textit{Turning 3D into 2D} & 3D দৃশ্যকে 2D স্ক্রিনে ফেলার পদ্ধতি --- দুই প্রকার: \textit{perspective} (দূরের বস্তু ছোট দেখায়) ও \textit{orthographic} (সমান্তরাল)। \\
+\textbf{Rendering} & \textit{The whole process of creating the final image} & মডেলিং ডেটা, আলো, ছায়া ও প্রজেকশন মিলিয়ে চূড়ান্ত ছবি তৈরির সম্পূর্ণ প্রক্রিয়া। \\
+\textbf{Frame} & \textit{One single image in an animation} & অ্যানিমেশন বা ভিডিওর একটিমাত্র স্থির ছবি। \\
+\textbf{Frame rate (FPS)} & \textit{How many images are shown per second} & প্রতি সেকেন্ডে কতগুলো \textit{frame} প্রদর্শিত হয় (\textit{Frames Per Second}); \textit{FPS} বেশি হলে গতি মসৃণ দেখায়। \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Exam Note:} \textit{Vertex $\rightarrow$ Transformation $\rightarrow$ Projection $\rightarrow$ Rasterization $\rightarrow$ Pixels (Frame)} --- এই ক্রমটি মনে রাখলে 3D থেকে 2D স্ক্রিনে ছবি আসার পুরো ধারণা পরিষ্কার থাকে।
+

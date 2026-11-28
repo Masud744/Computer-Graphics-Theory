@@ -1,0 +1,22 @@
+\section{Vector Graphics}
+
+\subsection{Vector Graphics কীভাবে কাজ করে? (Slides 12, 20--22)}
+\textbf{Vector graphics} পিক্সেলের গ্রিডের বদলে \textbf{গাণিতিক সূত্র} (\textit{mathematical formulas}) ব্যবহার করে বিন্দু, সরলরেখা, বক্ররেখা ও বহুভুজ তৈরি করে। প্রতিটি ভেক্টর অবজেক্টের লাইন পুরুত্ব (\textit{thickness}), দৈর্ঘ্য ও রঙের মতো \textit{attributes} থাকে।
+\begin{itemize}
+    \item \textbf{উদাহরণ:} ভেক্টর ছবিতে একটি বর্গক্ষেত্র (\textit{square}) মানে কোণায় যুক্ত চারটি সরলরেখা; আর একটি সরলরেখা শুধু তার দুই প্রান্তবিন্দু --- যেমন $(10, 10)$ থেকে $(90, 90)$ --- এবং লাইনের সমীকরণ $y = mx + b$ দিয়ে সংরক্ষিত থাকে।
+    \item \textbf{Editing ও Formats:} রেখা বা বক্ররেখা পরিবর্তন করে সম্পাদনা করা হয় (\textit{Adobe Illustrator}; ওয়েব অ্যানিমেশনে \textit{Macromedia Flash} ও আধুনিক ওয়েবে \textbf{SVG})। লোগো, টাইপোগ্রাফি ও সমতল রঙের (\textit{solid colors}) জন্য আদর্শ।
+\end{itemize}
+
+\subsection{সুবিধা ও অসুবিধা (Slides 12--13, 23--25)}
+\begin{itemize}
+    \item \textbf{সুবিধা:}
+    \begin{enumerate}
+        \item \textbf{Resolution-Independent:} ছবি যত বড় (100\%, 200\%, 500\%) বা ছোটই করা হোক না কেন, গাণিতিক সূত্র অনুযায়ী নতুন করে আঁকা হয় বলে মান ও মসৃণতা (\textit{smoothness}) একদম নষ্ট হয় না।
+        \item \textbf{Small File Size:} প্রতিটি পিক্সেলের রঙের বদলে কেবল গাণিতিক সমীকরণ জমা রাখে বলে ফাইল সাইজ অনেক ছোট হয় এবং ইন্টারনেটে সহজে পাঠানো যায়।
+    \end{enumerate}
+    \item \textbf{অসুবিধা:}
+    \begin{enumerate}
+        \item \textbf{Lower Color Quality:} \textit{Raster}-এর মতো অসংখ্য সূক্ষ্ম রঙের ধাপ (\textit{color gradations}) সমর্থন করে না।
+        \item \textbf{Not Good for Photographs:} বাস্তব ফটোগ্রাফ বা জটিল টেক্সচার দেখানোর জন্য উপযোগী নয়।
+    \end{enumerate}
+\end{itemize}
